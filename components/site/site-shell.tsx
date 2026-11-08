@@ -1,0 +1,118 @@
+'use client'
+
+import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from 'react'
+import Link from 'next/link'
+import { ArrowUpRight, Menu, X } from 'lucide-react'
+import { LayerStack } from '@/components/brand/layer-stack'
+import { ContactDialog } from '@/components/site/contact-dialog'
+import { navLinks } from '@/content/home'
+
+type ContactContextValue = { openContact: () => void }
+const ContactContext = createContext<ContactContextValue | null>(null)
+
+export function useContact() {
+  const context = useContext(ContactContext)
+  if (!context) throw new Error('useContact must be used within SiteShell')
+  return context
+}
+
+export function ContactButton({ children, className = '' }: { children: ReactNode; className?: string }) {
+  const { openContact } = useContact()
+  return <button type="button" className={className} onClick={openContact}>{children}</button>
+}
+
+export function SiteShell({ children }: { children: ReactNode }) {
+  const [contactOpen, setContactOpen] = useState(false)
+  const [menuOpen, setMenuOpen] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
+  const [hidden, setHidden] = useState(false)
+  const lastScroll = useRef(0)
+  const previousFocus = useRef<HTMLElement | null>(null)
+
+  const openContact = () => {
+    previousFocus.current = document.activeElement as HTMLElement
+    setMenuOpen(false)
+    setContactOpen(true)
+  }
+
+  useEffect(() => {
+    const update = () => {
+      const current = window.scrollY
+      setScrolled(current > 18)
+      setHidden(current > 180 && current > lastScroll.current + 6)
+      if (current < 90 || current < lastScroll.current - 6) setHidden(false)
+      lastScroll.current = current
+    }
+    window.addEventListener('scroll', update, { passive: true })
+    return () => window.removeEventListener('scroll', update)
+  }, [])
+
+  useEffect(() => {
+    if (!contactOpen && previousFocus.current) {
+      previousFocus.current.focus()
+      previousFocus.current = null
+    }
+  }, [contactOpen])
+
+  return (
+    <ContactContext.Provider value={{ openContact }}>
+      <header className={`site-header ${scrolled ? 'site-header--scrolled' : ''} ${hidden ? 'site-header--hidden' : ''}`}>
+        <div className="nav-shell">
+          <Link className="brand-lockup" href="/" aria-label="Koben Lab home" onClick={() => setMenuOpen(false)}>
+            <LayerStack size="xs" layers={3} />
+            <span>Koben <b>Lab</b></span>
+          </Link>
+          <nav className="desktop-nav" aria-label="Main navigation">
+            {navLinks.map((link) => <Link key={link.href} href={link.href}>{link.label}</Link>)}
+          </nav>
+          <button className="nav-cta" type="button" onClick={openContact}>Let&apos;s talk <ArrowUpRight size={15} /></button>
+          <button className="menu-toggle" type="button" aria-expanded={menuOpen} aria-controls="mobile-navigation" aria-label={menuOpen ? 'Close menu' : 'Open menu'} onClick={() => setMenuOpen((open) => !open)}>
+            {menuOpen ? <X size={21} /> : <Menu size={21} />}
+          </button>
+        </div>
+        <div id="mobile-navigation" className={`mobile-menu ${menuOpen ? 'mobile-menu--open' : ''}`} aria-hidden={!menuOpen}>
+          <nav aria-label="Mobile navigation">
+            {navLinks.map((link, index) => <Link key={link.href} href={link.href} tabIndex={menuOpen ? 0 : -1} style={{ transitionDelay: `${index * 50}ms` }} onClick={() => setMenuOpen(false)}>{link.label}<ArrowUpRight size={19} /></Link>)}
+            <button type="button" onClick={openContact}>Start a conversation <ArrowUpRight size={18} /></button>
+          </nav>
+          <LayerStack size="sm" layers={3} />
+        </div>
+      </header>
+      {children}
+      <SiteFooter onContact={openContact} />
+      <ContactDialog open={contactOpen} onClose={() => setContactOpen(false)} />
+    </ContactContext.Provider>
+  )
+}
+
+function SiteFooter({ onContact }: { onContact: () => void }) {
+  const [copied, setCopied] = useState(false)
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText('hello@kobenlab.example')
+      setCopied(true)
+      window.setTimeout(() => setCopied(false), 2200)
+    } catch {
+      window.location.href = 'mailto:hello@kobenlab.example'
+    }
+  }
+
+  return (
+    <footer className="site-footer">
+      <div className="footer-inner container">
+        <div className="footer-top">
+          <div>
+            <p className="eyebrow eyebrow--light"><span className="eyebrow-mark"><i /><i /><i /></span>Thoughtful systems. Better work.</p>
+            <p className="footer-wordmark">Koben <span>Lab</span></p>
+          </div>
+          <button className="footer-contact" type="button" onClick={onContact}>Have a good question?<span>Let&apos;s talk <ArrowUpRight size={18} /></span></button>
+        </div>
+        <div className="footer-bottom">
+          <div className="footer-links"><Link href="/about">About</Link><Link href="/services">Services</Link><Link href="/work">Work</Link><Link href="/blog">Ideas</Link><Link href="/careers">Careers</Link></div>
+          <div className="footer-links"><button type="button" onClick={copyEmail}>{copied ? 'Email copied' : 'hello@kobenlab.example'}</button><Link href="/legal/privacy">Privacy</Link><Link href="/legal/terms">Terms</Link></div>
+          <p className="footer-note">© {new Date().getFullYear()} Koben Lab. Built with intention.</p>
+        </div>
+      </div>
+    </footer>
+  )
+}
