@@ -70,6 +70,7 @@ em { color: var(--koben-600); font-style: normal; }
 .button--dark { color: #fff; background: var(--koben-900); }
 
 /* Navigation and shared chrome */
+.scroll-progress { position: fixed; z-index: 60; inset: 0 auto auto 0; width: 100%; height: 3px; background: var(--grad-ribbon); transform: scaleX(var(--scroll-progress, 0)); transform-origin: left; pointer-events: none; }
 .site-header { position: fixed; z-index: 50; inset: 0 0 auto; padding: 16px clamp(1rem, 4vw, 3rem); transition: transform .32s ease; }
 .site-header--hidden { transform: translateY(-120%); }
 .nav-shell { position: relative; z-index: 2; display: flex; width: min(100%, 1320px); min-height: 62px; align-items: center; justify-content: space-between; gap: 1.5rem; margin-inline: auto; padding: .55rem .7rem .55rem 1rem; border: 1px solid transparent; border-radius: 999px; transition: background .25s ease, box-shadow .25s ease, border-color .25s ease, transform .25s ease; }
@@ -159,8 +160,12 @@ em { color: var(--koben-600); font-style: normal; }
 
 /* Ticker and intro */
 .ticker { overflow: hidden; padding-block: 1.2rem; color: #fff; background: var(--koben-700); }
+.marquee-shell { position: relative; }
 .marquee { overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
 .marquee__track { display: flex; width: max-content; animation: marquee-scroll 40s linear infinite; }
+.marquee-shell--paused .marquee__track { animation-play-state: paused; }
+.marquee-control { position: absolute; z-index: 3; top: .15rem; right: clamp(1rem, 4vw, 3rem); display: inline-flex; min-height: 30px; align-items: center; gap: .35rem; padding: .35rem .6rem; border: 1px solid rgb(211 224 253 / 75%); border-radius: 999px; color: var(--koben-800); background: rgb(255 255 255 / 89%); font: 600 .6rem/1 var(--font-mono); text-transform: uppercase; cursor: pointer; backdrop-filter: blur(8px); }
+.ticker .marquee-control { color: #fff; border-color: rgb(255 255 255 / 30%); background: rgb(18 40 138 / 75%); }
 .marquee:hover .marquee__track { animation-play-state: paused; }
 .marquee--reverse .marquee__track { animation-direction: reverse; animation-duration: 54s; }
 .marquee__items { display: flex; min-width: max-content; align-items: center; gap: clamp(1.5rem, 3vw, 3.6rem); padding-inline: 1.4rem; }

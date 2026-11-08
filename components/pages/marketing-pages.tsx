@@ -2,7 +2,7 @@ import Link from 'next/link'
 import { ArrowRight, ArrowUpRight, Check } from 'lucide-react'
 import { Eyebrow, Reveal } from '@/components/motion/reveal'
 import { ContactButton } from '@/components/site/site-shell'
-import { expertise, pillars, products } from '@/content/home'
+import { expertise, products } from '@/content/home'
 import { insights } from '@/content/insights'
 
 function PageHero({ label, title, description }: { label: string; title: string; description: string }) {

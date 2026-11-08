@@ -6,7 +6,6 @@ import { LayerStack } from '@/components/brand/layer-stack'
 import { flags } from '@/lib/flags'
 import { ArrowRight, Sparkles } from 'lucide-react'
 import { Eyebrow, Reveal } from '@/components/motion/reveal'
-import { ContactButton } from '@/components/site/site-shell'
 import { outcomes, testimonials } from '@/content/home'
 
 export function OutcomesSection() {

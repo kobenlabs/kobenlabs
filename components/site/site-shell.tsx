@@ -28,12 +28,24 @@ export function SiteShell({ children }: { children: ReactNode }) {
   const [hidden, setHidden] = useState(false)
   const lastScroll = useRef(0)
   const previousFocus = useRef<HTMLElement | null>(null)
+  const progressRef = useRef<HTMLDivElement>(null)
+  const menuToggleRef = useRef<HTMLButtonElement>(null)
 
   const openContact = () => {
-    previousFocus.current = document.activeElement as HTMLElement
+    previousFocus.current = menuOpen ? menuToggleRef.current : document.activeElement as HTMLElement
     setMenuOpen(false)
     setContactOpen(true)
   }
+
+  useEffect(() => {
+    if (!menuOpen) return
+    document.querySelector<HTMLElement>('#mobile-navigation a')?.focus()
+    const handleEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setMenuOpen(false)
+    }
+    window.addEventListener('keydown', handleEscape)
+    return () => window.removeEventListener('keydown', handleEscape)
+  }, [menuOpen])
 
   useEffect(() => {
     const update = () => {
@@ -41,6 +53,8 @@ export function SiteShell({ children }: { children: ReactNode }) {
       setScrolled(current > 18)
       setHidden(current > 180 && current > lastScroll.current + 6)
       if (current < 90 || current < lastScroll.current - 6) setHidden(false)
+      const scrollableHeight = document.documentElement.scrollHeight - window.innerHeight
+      progressRef.current?.style.setProperty('--scroll-progress', String(scrollableHeight > 0 ? current / scrollableHeight : 0))
       lastScroll.current = current
     }
     window.addEventListener('scroll', update, { passive: true })
@@ -56,6 +70,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
 
   return (
     <ContactContext.Provider value={{ openContact }}>
+      <div ref={progressRef} className="scroll-progress" aria-hidden="true" />
       <header className={`site-header ${scrolled ? 'site-header--scrolled' : ''} ${hidden ? 'site-header--hidden' : ''}`}>
         <div className="nav-shell">
           <Link className="brand-lockup" href="/" aria-label="Koben Lab home" onClick={() => setMenuOpen(false)}>
@@ -66,14 +81,14 @@ export function SiteShell({ children }: { children: ReactNode }) {
             {navLinks.map((link) => <Link key={link.href} href={link.href}>{link.label}</Link>)}
           </nav>
           <button className="nav-cta" type="button" onClick={openContact}>Let&apos;s talk <ArrowUpRight size={15} /></button>
-          <button className="menu-toggle" type="button" aria-expanded={menuOpen} aria-controls="mobile-navigation" aria-label={menuOpen ? 'Close menu' : 'Open menu'} onClick={() => setMenuOpen((open) => !open)}>
+          <button ref={menuToggleRef} className="menu-toggle" type="button" aria-expanded={menuOpen} aria-controls="mobile-navigation" aria-label={menuOpen ? 'Close menu' : 'Open menu'} onClick={() => setMenuOpen((open) => !open)}>
             {menuOpen ? <X size={21} /> : <Menu size={21} />}
           </button>
         </div>
         <div id="mobile-navigation" className={`mobile-menu ${menuOpen ? 'mobile-menu--open' : ''}`} aria-hidden={!menuOpen}>
           <nav aria-label="Mobile navigation">
             {navLinks.map((link, index) => <Link key={link.href} href={link.href} tabIndex={menuOpen ? 0 : -1} style={{ transitionDelay: `${index * 50}ms` }} onClick={() => setMenuOpen(false)}>{link.label}<ArrowUpRight size={19} /></Link>)}
-            <button type="button" onClick={openContact}>Start a conversation <ArrowUpRight size={18} /></button>
+            <button type="button" tabIndex={menuOpen ? 0 : -1} onClick={openContact}>Start a conversation <ArrowUpRight size={18} /></button>
           </nav>
           <LayerStack size="sm" layers={3} />
         </div>

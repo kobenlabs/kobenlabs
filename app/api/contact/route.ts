@@ -19,7 +19,7 @@ export async function POST(request: Request) {
     if (result.data.website) return NextResponse.json({ ok: true })
 
     // TODO: Deliver validated inquiries through the configured email provider.
-    console.info('[contact] Valid inquiry received', { name: result.data.name, email: result.data.email })
+    console.info('[contact] Valid inquiry received')
     return NextResponse.json({ ok: true })
   } catch {
     return NextResponse.json({ error: 'Invalid request.' }, { status: 400 })
