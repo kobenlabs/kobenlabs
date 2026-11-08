@@ -3,6 +3,7 @@ import type { Metadata, Viewport } from 'next'
 import { Bricolage_Grotesque, Inter, JetBrains_Mono } from 'next/font/google'
 import { SiteShell } from '@/components/site/site-shell'
 import { SmoothScroll } from '@/components/site/smooth-scroll'
+import { CustomCursor } from '@/components/site/custom-cursor'
 import { kobenLogoUrl } from '@/lib/brand'
 import './globals.css'
 
@@ -33,6 +34,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html lang="en" className={`${display.variable} ${sans.variable} ${mono.variable}`}>
       <body className="antialiased">
         <SmoothScroll><SiteShell>{children}</SiteShell></SmoothScroll>
+        <CustomCursor />
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>
     </html>

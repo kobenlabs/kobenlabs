@@ -21,13 +21,18 @@
   --success: #1fb57a;
   --danger: #e5484d;
   --grad-ribbon: linear-gradient(135deg, var(--koben-700) 0%, var(--koben-500) 52%, var(--koben-300) 100%);
+  --bg: var(--koben-50);
+  --surface: #fff;
+  --primary: var(--koben-700);
+  --accent: var(--spark);
+  --text: var(--ink-950);
   --font-body: var(--font-sans), Arial, sans-serif;
   --font-display-stack: var(--font-bricolage), Arial, sans-serif;
 }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 100px; background: var(--koben-50); }
-body { margin: 0; color: var(--ink-950); background: #fff; font-family: var(--font-body); font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+html { scroll-behavior: smooth; scroll-padding-top: 100px; background: var(--bg); }
+body { margin: 0; color: var(--text); background: var(--surface); font-family: var(--font-body); font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
 body, button, input, textarea { font-family: var(--font-body); }
 button, input, textarea { font-size: inherit; }
 button, a { -webkit-tap-highlight-color: transparent; }
@@ -158,6 +163,33 @@ em { color: var(--koben-600); font-style: normal; }
 .scroll-cue { position: absolute; z-index: 2; right: max(3vw, calc((100vw - 1320px) / 2)); bottom: 2.8rem; display: flex; align-items: center; gap: .7rem; color: var(--ink-600); font: 500 .62rem/1 var(--font-mono); letter-spacing: .1em; text-transform: uppercase; }
 .scroll-cue-icon { display: grid; width: 34px; height: 34px; place-items: center; border: 1px solid var(--koben-300); border-radius: 50%; color: var(--koben-700); animation: cue-bob 1.7s ease-in-out infinite; }
 @keyframes cue-bob { 50% { transform: translateY(4px); } }
+.hero-car-scene { position: absolute; z-index: 0; inset: 0; overflow: visible; pointer-events: none; }
+.hero-car-scene svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.hero-car-hill--back { fill: var(--koben-100); opacity: .86; }
+.hero-car-hill--front { fill: var(--koben-200); opacity: .92; }
+.hero-car-clouds { fill: var(--surface); opacity: .76; }
+.hero-car-spark { fill: var(--accent); opacity: .65; }
+.hero-road-edge, .hero-road-surface, .hero-road-center { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.hero-road-edge { stroke: var(--koben-300); stroke-width: 48; }
+.hero-road-surface { stroke: var(--koben-400); stroke-width: 38; }
+.hero-road-center { stroke: var(--surface); stroke-width: 3; stroke-dasharray: 14 18; opacity: .92; }
+.hero-car { filter: drop-shadow(0 7px 8px rgb(11 27 92 / 18%)); transform-box: view-box; }
+.hero-car-body { fill: var(--primary); }
+.hero-car-window { fill: var(--surface); }
+.hero-car-wheel circle { fill: var(--text); }
+.hero-car-wheel path { fill: none; stroke: var(--surface); stroke-linecap: round; stroke-width: 1.5; }
+.custom-cursor-root { position: fixed; z-index: 10000; inset: 0; overflow: hidden; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .16s ease, visibility .16s ease; }
+.custom-cursor-root--active { opacity: 1; visibility: visible; }
+.custom-cursor-root--hidden { opacity: 0; }
+.custom-cursor-canvas { position: absolute; inset: 0; display: block; pointer-events: none; }
+.custom-cursor-dot, .custom-cursor-ring { position: absolute; top: 0; left: 0; display: block; border-radius: 50%; pointer-events: none; }
+.custom-cursor-dot { width: 7px; height: 7px; background: var(--accent); box-shadow: 0 0 10px rgb(255 216 77 / 44%); }
+.custom-cursor-ring { width: 32px; height: 32px; border: 1.5px solid var(--primary); mix-blend-mode: multiply; transition: width .18s ease, height .18s ease, border-color .18s ease, opacity .18s ease; }
+.custom-cursor-ring--interactive { width: 52px; height: 52px; border-color: var(--koben-500); opacity: .82; }
+.custom-cursor-ring--pressed { width: 26px; height: 26px; }
+body.custom-cursor-enabled, body.custom-cursor-enabled * { cursor: none !important; }
+body.custom-cursor-enabled input:not([type='button']):not([type='submit']):not([type='reset']):not([type='checkbox']):not([type='radio']):not([type='range']):not([type='file']):not([type='color']), body.custom-cursor-enabled textarea, body.custom-cursor-enabled [contenteditable='true'] { cursor: text !important; }
+@media (pointer: coarse), (prefers-reduced-motion: reduce) { .custom-cursor-root { display: none !important; } }
 
 /* Ticker and intro */
 .ticker { overflow: hidden; padding-block: 1.2rem; color: #fff; background: var(--koben-700); }
