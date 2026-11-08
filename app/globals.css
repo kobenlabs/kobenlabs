@@ -76,6 +76,7 @@ em { color: var(--koben-600); font-style: normal; }
 .nav-shell { position: relative; z-index: 2; display: flex; width: min(100%, 1320px); min-height: 62px; align-items: center; justify-content: space-between; gap: 1.5rem; margin-inline: auto; padding: .55rem .7rem .55rem 1rem; border: 1px solid transparent; border-radius: 999px; transition: background .25s ease, box-shadow .25s ease, border-color .25s ease, transform .25s ease; }
 .site-header--scrolled .nav-shell { border-color: rgb(211 224 253 / 85%); background: rgb(255 255 255 / 88%); box-shadow: 0 9px 32px rgb(11 27 92 / 8%); backdrop-filter: blur(18px); transform: scale(.985); }
 .brand-lockup { display: inline-flex; align-items: center; gap: .58rem; font-family: var(--font-display-stack); font-size: 1.03rem; font-weight: 700; letter-spacing: -.04em; white-space: nowrap; }
+.brand-logo { width: 38px; height: 38px; flex: 0 0 38px; border-radius: 11px; object-fit: cover; }
 .brand-lockup b { color: var(--koben-700); font-weight: 700; }
 .layer-stack--xs { width: 20px; height: 18px; }
 .desktop-nav { display: flex; align-items: center; gap: clamp(1.2rem, 2.5vw, 2.2rem); }

@@ -2,10 +2,12 @@
 
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from 'react'
 import Link from 'next/link'
+import Image from 'next/image'
 import { ArrowUpRight, Menu, X } from 'lucide-react'
 import { LayerStack } from '@/components/brand/layer-stack'
 import { ContactDialog } from '@/components/site/contact-dialog'
 import { navLinks } from '@/content/home'
+import { kobenLogoUrl } from '@/lib/brand'
 
 type ContactContextValue = { openContact: () => void }
 const ContactContext = createContext<ContactContextValue | null>(null)
@@ -74,7 +76,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
       <header className={`site-header ${scrolled ? 'site-header--scrolled' : ''} ${hidden ? 'site-header--hidden' : ''}`}>
         <div className="nav-shell">
           <Link className="brand-lockup" href="/" aria-label="Koben Lab home" onClick={() => setMenuOpen(false)}>
-            <LayerStack size="xs" layers={3} />
+            <Image src={kobenLogoUrl} alt="" width={38} height={38} unoptimized priority className="brand-logo" />
             <span>Koben <b>Lab</b></span>
           </Link>
           <nav className="desktop-nav" aria-label="Main navigation">

@@ -3,6 +3,7 @@ import type { Metadata, Viewport } from 'next'
 import { Bricolage_Grotesque, Inter, JetBrains_Mono } from 'next/font/google'
 import { SiteShell } from '@/components/site/site-shell'
 import { SmoothScroll } from '@/components/site/smooth-scroll'
+import { kobenLogoUrl } from '@/lib/brand'
 import './globals.css'
 
 const display = Bricolage_Grotesque({ subsets: ['latin'], variable: '--font-bricolage', display: 'swap' })
@@ -17,7 +18,7 @@ export const metadata: Metadata = {
   alternates: { canonical: '/' },
   openGraph: { type: 'website', siteName: 'Koben Lab', title: 'Koben Lab — Build beyond.', description: 'Thoughtful enterprise AI and automation, built around people.' },
   twitter: { card: 'summary_large_image', title: 'Koben Lab — Build beyond.', description: 'Thoughtful enterprise AI and automation, built around people.' },
-  icons: { icon: '/icon.svg', apple: '/apple-icon.png' },
+  icons: { icon: [{ url: kobenLogoUrl, type: 'image/png', sizes: '200x200' }], apple: kobenLogoUrl },
 }
 
 export const viewport: Viewport = {
