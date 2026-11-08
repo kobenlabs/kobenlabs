@@ -8,7 +8,7 @@ const phrases = ['Strategy meets systems', 'AI at scale', 'Governance and outcom
 export function Ticker() {
   return (
     <div className="ticker" aria-label="Strategy meets systems. AI at scale. Governance and outcomes. Responsible deployment.">
-      <Marquee label="Koben Lab areas of focus">
+      <Marquee label="Koben Labs areas of focus">
         {phrases.map((phrase) => <span className="ticker-item" key={phrase}>{phrase}<LayerStack size="xs" layers={2} /></span>)}
       </Marquee>
     </div>

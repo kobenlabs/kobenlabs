@@ -28,7 +28,7 @@ export function PillarsSection() {
               <article className={`pillar-card pillar-card--${pillar.accent}`}>
                 <div className="pillar-card-top"><span className="mono-label">{pillar.number} / 03</span><div className="pillar-orbit" aria-hidden="true"><i /><i /><i /></div></div>
                 <div><h3>{pillar.title}</h3><p>{pillar.text}</p></div>
-                <span className="pillar-foot">KOBEN LAB <span>+</span> YOUR TEAM</span>
+                <span className="pillar-foot">KOBEN LABS <span>+</span> YOUR TEAM</span>
               </article>
             </Reveal>
           ))}

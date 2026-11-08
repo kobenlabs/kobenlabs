@@ -32,11 +32,11 @@ export function Hero() {
           </Reveal>
           <div className="hero-footnote"><span className="status-dot" /> Built around people, not hype.</div>
         </div>
-        <div className="hero-art" aria-label="Koben Lab layered ribbon mark with product labels">
+        <div className="hero-art" aria-label="Koben Labs layered ribbon mark with product labels">
           <div className="hero-art-orbit hero-art-orbit--outer" aria-hidden="true" />
           <div className="hero-art-orbit hero-art-orbit--inner" aria-hidden="true" />
           <motion.div className="hero-stack" animate={reducedMotion || !flags.ambientMotion ? undefined : { y: [0, -9, 0], rotate: [0, 1.5, 0] }} transition={{ duration: 5.4, repeat: Infinity, ease: 'easeInOut' }}>
-            <LayerStack size="lg" layers={4} animated label="Four blue and white Koben Lab ribbon layers" />
+            <LayerStack size="lg" layers={4} animated label="Four blue and white Koben Labs ribbon layers" />
           </motion.div>
           <motion.span className="product-chip product-chip--flow" animate={reducedMotion || !flags.ambientMotion ? undefined : { y: [0, -8, 0] }} transition={{ duration: 4, repeat: Infinity, delay: 0.1 }}><i /> Koben Flow</motion.span>
           <motion.span className="product-chip product-chip--guard" animate={reducedMotion || !flags.ambientMotion ? undefined : { y: [0, 7, 0] }} transition={{ duration: 4.8, repeat: Infinity, delay: 0.4 }}><i /> Koben Guard</motion.span>
@@ -44,7 +44,7 @@ export function Hero() {
           <div className="hero-art-caption"><span>ONE LAYER AT A TIME</span><ArrowRight size={14} /><span>BUILT TO LAST</span></div>
         </div>
       </div>
-      <a href="#intro" className="scroll-cue" aria-label="Scroll to learn about Koben Lab"><span>Scroll to explore</span><span className="scroll-cue-icon"><ArrowDown size={15} /></span></a>
+      <a href="#intro" className="scroll-cue" aria-label="Scroll to learn about Koben Labs"><span>Scroll to explore</span><span className="scroll-cue-icon"><ArrowDown size={15} /></span></a>
     </section>
   )
 }

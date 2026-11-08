@@ -34,7 +34,7 @@ export function CultureSection() {
   const [party, setParty] = useState(false)
   return (
     <section className="culture-section" aria-labelledby="culture-title">
-      <div className="culture-marquee" aria-hidden="true">KOBEN LAB <span>✦</span> KOBEN LAB <span>✦</span></div>
+      <div className="culture-marquee" aria-hidden="true">KOBEN LABS <span>✦</span> KOBEN LABS <span>✦</span></div>
       <div className="container culture-content">
         <div className="culture-art" aria-hidden="true"><div className="culture-shape culture-shape--one"><span>PEOPLE</span></div><div className="culture-shape culture-shape--two"><span>IDEAS</span></div><LayerStack size="md" layers={3} /></div>
         <div className="culture-copy"><Eyebrow>For the culture</Eyebrow><h2 id="culture-title">Curiosity is<br /><em>part of the job.</em></h2><p>We make space for good questions, generous collaboration, and a little delight along the way.</p><a className="text-link" href="/about#culture">Discover our culture <ArrowRight size={16} /></a></div>

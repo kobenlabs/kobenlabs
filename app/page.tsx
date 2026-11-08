@@ -12,7 +12,7 @@ export default function HomePage() {
   const organization = {
     '@context': 'https://schema.org',
     '@type': 'Organization',
-    name: 'Koben Lab',
+    name: 'Koben Labs',
     url: 'https://kobenlab.example',
     description: 'Enterprise AI and automation, built thoughtfully.',
   }

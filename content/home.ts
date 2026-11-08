@@ -39,7 +39,7 @@ export const outcomes = ['Clearer workflows', 'Responsible AI', 'Human oversight
 export const partners = Array.from({ length: 10 }, (_, index) => `Partner ${String(index + 1).padStart(2, '0')}`)
 
 export const testimonials = [
-  { quote: '“A placeholder for a future client perspective on working with Koben Lab.”', attribution: 'Testimonial placeholder', role: 'Role placeholder' },
+  { quote: '“A placeholder for a future client perspective on working with Koben Labs.”', attribution: 'Testimonial placeholder', role: 'Role placeholder' },
   { quote: '“A placeholder for a future client perspective on building with clarity.”', attribution: 'Testimonial placeholder', role: 'Role placeholder' },
   { quote: '“A placeholder for a future client perspective on responsible automation.”', attribution: 'Testimonial placeholder', role: 'Role placeholder' },
 ]

@@ -11,7 +11,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params
   const product = products.find((item) => item.name.toLowerCase().replaceAll(' ', '-') === slug)
-  return product ? pageMetadata(product.name, `${product.text} Product concept placeholder from Koben Lab.`, `/work/${slug}`) : pageMetadata('Work', 'Koben Lab product concepts.', '/work')
+  return product ? pageMetadata(product.name, `${product.text} Product concept placeholder from Koben Labs.`, `/work/${slug}`) : pageMetadata('Work', 'Koben Labs product concepts.', '/work')
 }
 
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {

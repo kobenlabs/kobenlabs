@@ -75,9 +75,9 @@ export function SiteShell({ children }: { children: ReactNode }) {
       <div ref={progressRef} className="scroll-progress" aria-hidden="true" />
       <header className={`site-header ${scrolled ? 'site-header--scrolled' : ''} ${hidden ? 'site-header--hidden' : ''}`}>
         <div className="nav-shell">
-          <Link className="brand-lockup" href="/" aria-label="Koben Lab home" onClick={() => setMenuOpen(false)}>
+          <Link className="brand-lockup" href="/" aria-label="Koben Labs home" onClick={() => setMenuOpen(false)}>
             <Image src={kobenLogoUrl} alt="" width={38} height={38} unoptimized priority className="brand-logo" />
-            <span>Koben <b>Lab</b></span>
+            <span>Koben <b>Labs</b></span>
           </Link>
           <nav className="desktop-nav" aria-label="Main navigation">
             {navLinks.map((link) => <Link key={link.href} href={link.href}>{link.label}</Link>)}
@@ -120,14 +120,14 @@ function SiteFooter({ onContact }: { onContact: () => void }) {
         <div className="footer-top">
           <div>
             <p className="eyebrow eyebrow--light"><span className="eyebrow-mark"><i /><i /><i /></span>Thoughtful systems. Better work.</p>
-            <p className="footer-wordmark">Koben <span>Lab</span></p>
+            <p className="footer-wordmark">Koben <span>Labs</span></p>
           </div>
           <button className="footer-contact" type="button" onClick={onContact}>Have a good question?<span>Let&apos;s talk <ArrowUpRight size={18} /></span></button>
         </div>
         <div className="footer-bottom">
           <div className="footer-links"><Link href="/about">About</Link><Link href="/services">Services</Link><Link href="/work">Work</Link><Link href="/blog">Ideas</Link><Link href="/careers">Careers</Link></div>
           <div className="footer-links"><button type="button" onClick={copyEmail}>{copied ? 'Email copied' : 'hello@kobenlab.example'}</button><Link href="/legal/privacy">Privacy</Link><Link href="/legal/terms">Terms</Link></div>
-          <p className="footer-note">© {new Date().getFullYear()} Koben Lab. Built with intention.</p>
+          <p className="footer-note">© {new Date().getFullYear()} Koben Labs. Built with intention.</p>
         </div>
       </div>
     </footer>

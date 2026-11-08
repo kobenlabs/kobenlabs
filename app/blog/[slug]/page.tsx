@@ -9,7 +9,7 @@ export function generateStaticParams() { return insights.map((post) => ({ slug: 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params
   const post = insights.find((item) => item.slug === slug)
-  return post ? pageMetadata(post.title, `${post.summary} Editorial placeholder.`, `/blog/${slug}`) : pageMetadata('Ideas', 'Practical perspectives from Koben Lab.', '/blog')
+  return post ? pageMetadata(post.title, `${post.summary} Editorial placeholder.`, `/blog/${slug}`) : pageMetadata('Ideas', 'Practical perspectives from Koben Labs.', '/blog')
 }
 
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {

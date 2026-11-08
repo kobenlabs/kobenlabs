@@ -1,6 +1,6 @@
-# Koben Lab Website
+# Koben Labs Website
 
-A responsive Next.js App Router marketing site for Koben Lab. The design uses a layered blue brand system, abstract CSS/SVG artwork, and motion that respects reduced-motion preferences.
+A responsive Next.js App Router marketing site for Koben Labs. The design uses a layered blue brand system, abstract CSS/SVG artwork, and motion that respects reduced-motion preferences.
 
 ## Run locally
 

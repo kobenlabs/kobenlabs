@@ -12,12 +12,12 @@ const mono = JetBrains_Mono({ subsets: ['latin'], variable: '--font-mono', displ
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://kobenlab.example'),
-  title: { default: 'Koben Lab — Build beyond.', template: '%s — Koben Lab' },
-  description: 'Koben Lab designs, builds, and governs AI and automation that teams actually use — with clear controls and outcomes you can stand behind.',
-  applicationName: 'Koben Lab',
+  title: { default: 'Koben Labs — Build beyond.', template: '%s — Koben Labs' },
+  description: 'Koben Labs designs, builds, and governs AI and automation that teams actually use — with clear controls and outcomes you can stand behind.',
+  applicationName: 'Koben Labs',
   alternates: { canonical: '/' },
-  openGraph: { type: 'website', siteName: 'Koben Lab', title: 'Koben Lab — Build beyond.', description: 'Thoughtful enterprise AI and automation, built around people.' },
-  twitter: { card: 'summary_large_image', title: 'Koben Lab — Build beyond.', description: 'Thoughtful enterprise AI and automation, built around people.' },
+  openGraph: { type: 'website', siteName: 'Koben Labs', title: 'Koben Labs — Build beyond.', description: 'Thoughtful enterprise AI and automation, built around people.' },
+  twitter: { card: 'summary_large_image', title: 'Koben Labs — Build beyond.', description: 'Thoughtful enterprise AI and automation, built around people.' },
   icons: { icon: [{ url: kobenLogoUrl, type: 'image/png', sizes: '200x200' }], apple: kobenLogoUrl },
 }
 
