@@ -92,7 +92,7 @@ export function ContactForm({ onSuccess }: { onSuccess: () => void }) {
         {step === 0 && (
           <div className="contact-step-panel">
             <p className="contact-step-kicker">01 / A GOOD START</p>
-            <h3 id="contact-step-title">What should we call you?</h3>
+            <h3 id="contact-step-title">What's your name?</h3>
             <label className="contact-field" htmlFor="contact-name">Your name
               <input id="contact-name" autoComplete="name" placeholder="Jane Doe" aria-invalid={Boolean(errors.name)} aria-describedby={errors.name ? 'name-error' : undefined} {...register('name')} />
               {errors.name && <span className="field-error" id="name-error">{errors.name.message}</span>}
