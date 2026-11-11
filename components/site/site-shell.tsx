@@ -94,7 +94,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
             {navLinks.map((link, index) => <Link key={link.href} href={link.href} tabIndex={menuOpen ? 0 : -1} style={{ transitionDelay: `${index * 50}ms` }} onClick={() => setMenuOpen(false)}>{link.label}<ArrowUpRight size={19} /></Link>)}
             <button type="button" tabIndex={menuOpen ? 0 : -1} onClick={openContact}>Start a conversation <ArrowUpRight size={18} /></button>
           </nav>
-          <LayerStack size="sm" layers={3} />
+          <Image src={kobenLogoUrl} alt="Koben Labs" width={48} height={48} unoptimized className="brand-logo" />
         </div>
       </header>
       {children}
