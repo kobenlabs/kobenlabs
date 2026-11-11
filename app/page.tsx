@@ -5,7 +5,7 @@ import { PartnersSection } from '@/components/sections/partners'
 import { ProductsSection } from '@/components/sections/products'
 import { ExpertiseSection } from '@/components/sections/expertise'
 import { ProcessSection } from '@/components/sections/process'
-import { CultureSection, OutcomesSection, TestimonialsSection } from '@/components/sections/outcomes-culture'
+import { OutcomesSection, TestimonialsSection } from '@/components/sections/outcomes-culture'
 import { FinalCTA } from '@/components/sections/final-cta'
 
 export default function HomePage() {
@@ -30,7 +30,6 @@ export default function HomePage() {
       <ProcessSection />
       <OutcomesSection />
       <TestimonialsSection />
-      <CultureSection />
       <FinalCTA />
     </main>
   )

@@ -2,6 +2,7 @@
 
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from 'react'
 import Link from 'next/link'
+import { usePathname } from 'next/navigation'
 import Image from 'next/image'
 import { ArrowUpRight, Menu, X } from 'lucide-react'
 import { LayerStack } from '@/components/brand/layer-stack'
@@ -24,6 +25,7 @@ export function ContactButton({ children, className = '' }: { children: ReactNod
 }
 
 export function SiteShell({ children }: { children: ReactNode }) {
+  const pathname = usePathname()
   const [contactOpen, setContactOpen] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
@@ -96,13 +98,14 @@ export function SiteShell({ children }: { children: ReactNode }) {
         </div>
       </header>
       {children}
-      <SiteFooter onContact={openContact} />
+      {pathname !== '/' && <SiteFooter />}
       <ContactDialog open={contactOpen} onClose={() => setContactOpen(false)} />
     </ContactContext.Provider>
   )
 }
 
-function SiteFooter({ onContact }: { onContact: () => void }) {
+export function SiteFooter({ embedded = false }: { embedded?: boolean }) {
+  const { openContact } = useContact()
   const [copied, setCopied] = useState(false)
   const copyEmail = async () => {
     try {
@@ -115,14 +118,17 @@ function SiteFooter({ onContact }: { onContact: () => void }) {
   }
 
   return (
-    <footer className="site-footer">
-      <div className="footer-inner container">
+    <footer className={`site-footer ${embedded ? 'site-footer--embedded' : ''}`}>
+      <div className={`footer-inner container ${embedded ? 'footer-inner--embedded' : ''}`}>
         <div className="footer-top">
-          <div>
-            <p className="eyebrow eyebrow--light"><span className="eyebrow-mark"><i /><i /><i /></span>Thoughtful systems. Better work.</p>
-            <p className="footer-wordmark">Koben <span>Labs</span></p>
+          <div className="footer-brand-copy">
+            <Link className="footer-brand-lockup" href="/" aria-label="Koben Labs home">
+              <Image src={kobenLogoUrl} alt="" width={42} height={42} unoptimized className="footer-brand-image" />
+              <span>Koben Labs</span>
+            </Link>
+            <p>Thoughtful systems. Better work.</p>
           </div>
-          <button className="footer-contact" type="button" onClick={onContact}>Have a good question?<span>Let&apos;s talk <ArrowUpRight size={18} /></span></button>
+          <button className="footer-contact" type="button" onClick={openContact}>Have a good question?<span>Let&apos;s talk <ArrowUpRight size={18} /></span></button>
         </div>
         <div className="footer-bottom">
           <div className="footer-links"><Link href="/about">About</Link><Link href="/services">Services</Link><Link href="/work">Work</Link><Link href="/blog">Ideas</Link><Link href="/careers">Careers</Link></div>

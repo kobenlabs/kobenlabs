@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import { ArrowRight, ArrowUpRight } from 'lucide-react'
-import { ContactButton } from '@/components/site/site-shell'
+import { ContactButton, SiteFooter } from '@/components/site/site-shell'
 import { LayerStack } from '@/components/brand/layer-stack'
 import { Eyebrow, Reveal } from '@/components/motion/reveal'
 
@@ -19,6 +19,7 @@ export function FinalCTA() {
         <div className="cta-side"><LayerStack size="md" layers={4} /><p>Clear-eyed about what&apos;s next.<br />Careful about how we get there.</p></div>
         <div className="cta-stats">{focusNotes.map((note) => <div key={note.value}><span>{note.value}</span><p>{note.label}</p></div>)}</div>
       </div>
+      <SiteFooter embedded />
     </section>
   )
 }
