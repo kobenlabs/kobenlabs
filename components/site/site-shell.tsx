@@ -42,6 +42,20 @@ export function SiteShell({ children }: { children: ReactNode }) {
   }
 
   useEffect(() => {
+    if (menuOpen || contactOpen) {
+      document.body.classList.add('scroll-locked')
+      document.documentElement.classList.add('scroll-locked')
+    } else {
+      document.body.classList.remove('scroll-locked')
+      document.documentElement.classList.remove('scroll-locked')
+    }
+    return () => {
+      document.body.classList.remove('scroll-locked')
+      document.documentElement.classList.remove('scroll-locked')
+    }
+  }, [menuOpen, contactOpen])
+
+  useEffect(() => {
     if (!menuOpen) return
     document.querySelector<HTMLElement>('#mobile-navigation a')?.focus()
     const handleEscape = (event: KeyboardEvent) => {
@@ -53,6 +67,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     const update = () => {
+      if (menuOpen) return
       const current = window.scrollY
       setScrolled(current > 18)
       setHidden(current > 180 && current > lastScroll.current + 6)
@@ -63,7 +78,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
     }
     window.addEventListener('scroll', update, { passive: true })
     return () => window.removeEventListener('scroll', update)
-  }, [])
+  }, [menuOpen])
 
   useEffect(() => {
     if (!contactOpen && previousFocus.current) {
@@ -89,7 +104,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
             {menuOpen ? <X size={21} /> : <Menu size={21} />}
           </button>
         </div>
-        <div id="mobile-navigation" className={`mobile-menu ${menuOpen ? 'mobile-menu--open' : ''}`} aria-hidden={!menuOpen}>
+        <div id="mobile-navigation" className={`mobile-menu ${menuOpen ? 'mobile-menu--open' : ''}`} aria-hidden={!menuOpen} data-lenis-prevent>
           <nav aria-label="Mobile navigation">
             {navLinks.map((link, index) => <Link key={link.href} href={link.href} tabIndex={menuOpen ? 0 : -1} style={{ transitionDelay: `${index * 50}ms` }} onClick={() => setMenuOpen(false)}>{link.label}<ArrowUpRight size={19} /></Link>)}
             <button type="button" tabIndex={menuOpen ? 0 : -1} onClick={openContact}>Start a conversation <ArrowUpRight size={18} /></button>

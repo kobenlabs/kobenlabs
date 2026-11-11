@@ -20,7 +20,16 @@ export function ContactDialog({ open, onClose }: { open: boolean; onClose: () =>
   }, [open])
 
   return (
-    <dialog ref={dialogRef} className="contact-dialog" aria-labelledby="contact-title" onClose={onClose} onClick={(event) => { if (event.target === dialogRef.current) onClose() }}>
+    <dialog
+      ref={dialogRef}
+      className="contact-dialog contact-dialog--fullscreen"
+      aria-labelledby="contact-title"
+      onClose={onClose}
+      data-lenis-prevent
+      onClick={(event) => {
+        if (event.target === dialogRef.current) onClose()
+      }}
+    >
       <div className="dialog-inner">
         <button className="dialog-close" type="button" aria-label="Close contact form" onClick={onClose}><X size={19} /></button>
         {sent ? (
