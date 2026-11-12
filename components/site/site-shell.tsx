@@ -180,7 +180,7 @@ export function SiteFooter({ embedded = false }: { embedded?: boolean }) {
               <Image src={kobenLogoUrl} alt="" width={42} height={42} unoptimized className="footer-brand-image" />
               <span>Koben Labs</span>
             </Link>
-            <p>Thoughtful systems. Better work.</p>
+            <p className="footer-tagline">Thoughtful systems. Better work.</p>
             <p className="footer-location"><span className="location-dot" /> Location: Remote</p>
           </div>
           <button className="footer-contact" type="button" onClick={openContact}>Have a good question?<span>Get in touch <ArrowUpRight size={18} /></span></button>
