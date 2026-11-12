@@ -112,9 +112,10 @@ em { color: var(--koben-600); font-style: normal; }
 .site-footer { position: relative; overflow: hidden; color: #fff; background: var(--koben-900); }
 .footer-inner { position: relative; z-index: 1; padding-block: clamp(4rem, 8vw, 7rem) 2rem; }
 .footer-top { display: flex; align-items: center; justify-content: space-between; gap: 3rem; padding-bottom: 4rem; }
-.footer-brand-copy { display: flex; align-items: center; flex-wrap: wrap; gap: 1.1rem 2rem; }
-.footer-brand-copy > p { margin: 0; color: var(--koben-200); font-size: .84rem; line-height: 1.4; }
-.footer-tagline { color: var(--koben-200); font-size: .84rem; }
+.footer-brand-copy { display: flex; align-items: center; flex-wrap: wrap; gap: 1.25rem 1.75rem; }
+.footer-brand-meta { display: flex; flex-direction: column; gap: .25rem; }
+.footer-brand-meta > p { margin: 0; }
+.footer-tagline { color: var(--koben-200); font-size: .84rem; line-height: 1.4; }
 .location-dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: #10b981; box-shadow: 0 0 6px rgb(16 185 129 / 70%); flex-shrink: 0; }
 .footer-location { display: inline-flex; align-items: center; gap: .45rem; margin: 0; color: var(--koben-300); font-size: .78rem; font-family: var(--font-mono-stack); letter-spacing: .02em; }
 .mobile-menu-location { display: inline-flex; align-items: center; gap: .45rem; margin-top: .4rem; color: var(--ink-500); font-size: .75rem; font-family: var(--font-mono-stack); }
