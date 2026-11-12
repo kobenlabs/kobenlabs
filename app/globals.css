@@ -113,11 +113,11 @@ em { color: var(--koben-600); font-style: normal; }
 .footer-inner { position: relative; z-index: 1; padding-block: clamp(4rem, 8vw, 7rem) 2rem; }
 .footer-top { display: flex; align-items: center; justify-content: space-between; gap: 3rem; padding-bottom: 4rem; }
 .footer-brand-copy { display: flex; align-items: center; flex-wrap: wrap; gap: 1.25rem 1.75rem; }
-.footer-brand-meta { display: flex; flex-direction: column; gap: .25rem; }
+.footer-brand-meta { display: flex; align-items: center; flex-wrap: wrap; gap: .4rem .85rem; }
 .footer-brand-meta > p { margin: 0; }
 .footer-tagline { color: var(--koben-200); font-size: .84rem; line-height: 1.4; }
 .location-dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: #10b981; box-shadow: 0 0 6px rgb(16 185 129 / 70%); flex-shrink: 0; }
-.footer-location { display: inline-flex; align-items: center; gap: .45rem; margin: 0; color: var(--koben-300); font-size: .78rem; font-family: var(--font-mono-stack); letter-spacing: .02em; }
+.footer-location { display: inline-flex; align-items: center; gap: .45rem; margin: 0; color: var(--koben-300); font-size: .78rem; font-family: var(--font-mono-stack); letter-spacing: .02em; white-space: nowrap; }
 .mobile-menu-location { display: inline-flex; align-items: center; gap: .45rem; margin-top: .4rem; color: var(--ink-500); font-size: .75rem; font-family: var(--font-mono-stack); }
 .dialog-location-badge { display: inline-flex; align-items: center; gap: .5rem; margin-bottom: 1.5rem; padding: .35rem .85rem; border: 1px solid var(--koben-200); border-radius: 999px; background: var(--koben-50); color: var(--koben-900); font-size: .75rem; font-family: var(--font-mono-stack); font-weight: 550; width: fit-content; }
 .about-location { display: inline-flex; align-items: center; gap: .5rem; margin-top: 1rem; padding: .55rem 1rem; border: 1px solid var(--koben-200); border-radius: 8px; background: var(--koben-50); color: var(--koben-900); font-size: .85rem; }
@@ -628,7 +628,10 @@ body.custom-cursor-enabled dialog { cursor: auto; }
 @media (max-width: 640px) {
   .footer-inner { padding-block: 3rem 1.8rem; }
   .footer-top { display: flex; flex-direction: column; align-items: flex-start; gap: 1.6rem; padding-bottom: 2rem; }
-  .footer-brand-copy { display: flex; align-items: center; flex-wrap: wrap; gap: .75rem 1.35rem; width: 100%; }
+  .footer-brand-copy { display: flex; align-items: flex-start; flex-direction: column; gap: .65rem; width: 100%; }
+  .footer-brand-meta { display: flex; align-items: center; flex-wrap: wrap; gap: .35rem .8rem; width: 100%; }
+  .footer-tagline { font-size: .8rem; }
+  .footer-location { font-size: .74rem; }
   .footer-contact { width: 100%; padding: .85rem 1.1rem; border: 1px solid rgb(255 255 255 / 14%); border-radius: 16px; background: rgb(255 255 255 / 5%); text-align: left; }
   .footer-contact span { font-size: 1.1rem; color: #fff; }
   .footer-bottom { display: flex; flex-direction: column; gap: 1.2rem; width: 100%; padding-top: 1.2rem; border-top: 1px solid rgb(255 255 255 / 16%); }
