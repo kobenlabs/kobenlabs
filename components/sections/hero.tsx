@@ -1,16 +1,18 @@
 'use client'
 
+import { useState } from 'react'
 import Link from 'next/link'
 import { motion, useReducedMotion } from 'motion/react'
-import Image from 'next/image'
 import { ArrowDown, ArrowRight, ArrowUpRight } from 'lucide-react'
 import { Eyebrow, Reveal } from '@/components/motion/reveal'
 import { ContactButton } from '@/components/site/site-shell'
 import { flags } from '@/lib/flags'
-import { kobenLogoUrl } from '@/lib/brand'
+import { StackLogoGame } from './stack-logo-game'
 
 export function Hero() {
   const reducedMotion = useReducedMotion()
+  const [isLogoComplete, setIsLogoComplete] = useState(false)
+
   return (
     <section className="hero" aria-labelledby="hero-title">
       <div className="hero-grid" aria-hidden="true" />
@@ -33,23 +35,33 @@ export function Hero() {
           </Reveal>
           <div className="hero-footnote"><span className="status-dot" /> Built around people, not hype.</div>
         </div>
-        <div className="hero-art" aria-label="Koben Labs layered ribbon mark with product labels">
+        <div className="hero-art" aria-label="Interactive Koben Labs logo mini-game">
           <div className="hero-art-orbit hero-art-orbit--outer" aria-hidden="true" />
           <div className="hero-art-orbit hero-art-orbit--inner" aria-hidden="true" />
-          <motion.div className="hero-stack" animate={reducedMotion || !flags.ambientMotion ? undefined : { y: [0, -9, 0], rotate: [0, 1.5, 0] }} transition={{ duration: 5.4, repeat: Infinity, ease: 'easeInOut' }}>
-            <Image
-              src={kobenLogoUrl}
-              alt="Koben Labs logo"
-              width={380}
-              height={380}
-              unoptimized
-              priority
-              className="hero-brand-logo"
-            />
-          </motion.div>
-          <motion.span className="product-chip product-chip--flow" animate={reducedMotion || !flags.ambientMotion ? undefined : { y: [0, -8, 0] }} transition={{ duration: 4, repeat: Infinity, delay: 0.1 }}><i /> Koben Flow</motion.span>
-          <motion.span className="product-chip product-chip--guard" animate={reducedMotion || !flags.ambientMotion ? undefined : { y: [0, 7, 0] }} transition={{ duration: 4.8, repeat: Infinity, delay: 0.4 }}><i /> Koben Guard</motion.span>
-          <motion.span className="product-chip product-chip--atlas" animate={reducedMotion || !flags.ambientMotion ? undefined : { y: [0, -6, 0] }} transition={{ duration: 4.4, repeat: Infinity, delay: 0.8 }}><i /> Koben Atlas</motion.span>
+          <div className="hero-stack hero-stack--interactive">
+            <StackLogoGame onCompleteChange={setIsLogoComplete} />
+          </div>
+          <motion.span
+            className={`product-chip product-chip--flow ${isLogoComplete ? 'product-chip--illuminated' : ''}`}
+            animate={reducedMotion || !flags.ambientMotion ? undefined : { y: [0, -8, 0] }}
+            transition={{ duration: 4, repeat: Infinity, delay: 0.1 }}
+          >
+            <i /> Koben Flow
+          </motion.span>
+          <motion.span
+            className={`product-chip product-chip--guard ${isLogoComplete ? 'product-chip--illuminated' : ''}`}
+            animate={reducedMotion || !flags.ambientMotion ? undefined : { y: [0, 7, 0] }}
+            transition={{ duration: 4.8, repeat: Infinity, delay: 0.4 }}
+          >
+            <i /> Koben Guard
+          </motion.span>
+          <motion.span
+            className={`product-chip product-chip--atlas ${isLogoComplete ? 'product-chip--illuminated' : ''}`}
+            animate={reducedMotion || !flags.ambientMotion ? undefined : { y: [0, -6, 0] }}
+            transition={{ duration: 4.4, repeat: Infinity, delay: 0.8 }}
+          >
+            <i /> Koben Atlas
+          </motion.span>
           <div className="hero-art-caption"><span>ONE LAYER AT A TIME</span><ArrowRight size={14} /><span>BUILT TO LAST</span></div>
         </div>
       </div>
