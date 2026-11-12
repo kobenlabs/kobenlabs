@@ -105,11 +105,49 @@ export function SiteShell({ children }: { children: ReactNode }) {
           </button>
         </div>
         <div id="mobile-navigation" className={`mobile-menu ${menuOpen ? 'mobile-menu--open' : ''}`} aria-hidden={!menuOpen} data-lenis-prevent>
-          <nav aria-label="Mobile navigation">
-            {navLinks.map((link, index) => <Link key={link.href} href={link.href} tabIndex={menuOpen ? 0 : -1} style={{ transitionDelay: `${index * 50}ms` }} onClick={() => setMenuOpen(false)}>{link.label}<ArrowUpRight size={19} /></Link>)}
-            <button type="button" tabIndex={menuOpen ? 0 : -1} onClick={openContact}>Start a conversation <ArrowUpRight size={18} /></button>
+          <div className="mobile-menu-top">
+            <Link className="brand-lockup" href="/" aria-label="Koben Labs home" onClick={() => setMenuOpen(false)}>
+              <Image src={kobenLogoUrl} alt="Koben Labs" width={38} height={38} unoptimized className="brand-logo" />
+              <span>Koben <b>Labs</b></span>
+            </Link>
+            <button
+              type="button"
+              className="mobile-menu-exit-btn"
+              aria-label="Exit menu"
+              onClick={() => setMenuOpen(false)}
+            >
+              <span>Exit</span>
+              <X size={18} />
+            </button>
+          </div>
+          <nav aria-label="Mobile navigation" className="mobile-menu-nav">
+            {navLinks.map((link, index) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                tabIndex={menuOpen ? 0 : -1}
+                style={{ transitionDelay: `${index * 50}ms` }}
+                onClick={() => setMenuOpen(false)}
+              >
+                {link.label}
+                <ArrowUpRight size={20} />
+              </Link>
+            ))}
           </nav>
-          <Image src={kobenLogoUrl} alt="Koben Labs" width={48} height={48} unoptimized className="brand-logo" />
+          <div className="mobile-menu-cta-wrap">
+            <button
+              type="button"
+              className="mobile-menu-cta-btn"
+              tabIndex={menuOpen ? 0 : -1}
+              onClick={openContact}
+            >
+              <span>Start a conversation</span>
+              <ArrowUpRight size={19} />
+            </button>
+          </div>
+          <div className="mobile-menu-footer">
+            <p>Thoughtful enterprise AI and automation, built around people.</p>
+          </div>
         </div>
       </header>
       {children}
