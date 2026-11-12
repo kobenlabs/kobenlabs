@@ -99,7 +99,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
           <nav className="desktop-nav" aria-label="Main navigation">
             {navLinks.map((link) => <Link key={link.href} href={link.href}>{link.label}</Link>)}
           </nav>
-          <button className="nav-cta" type="button" onClick={openContact}>Let&apos;s talk <ArrowUpRight size={15} /></button>
+          <button className="nav-cta" type="button" onClick={openContact}>Get in touch <ArrowUpRight size={15} /></button>
           <button ref={menuToggleRef} className="menu-toggle" type="button" aria-expanded={menuOpen} aria-controls="mobile-navigation" aria-label={menuOpen ? 'Close menu' : 'Open menu'} onClick={() => setMenuOpen((open) => !open)}>
             {menuOpen ? <X size={21} /> : <Menu size={21} />}
           </button>
@@ -141,12 +141,13 @@ export function SiteShell({ children }: { children: ReactNode }) {
               tabIndex={menuOpen ? 0 : -1}
               onClick={openContact}
             >
-              <span>Start a conversation</span>
+              <span>Get in touch</span>
               <ArrowUpRight size={19} />
             </button>
           </div>
           <div className="mobile-menu-footer">
             <p>Thoughtful enterprise AI and automation, built around people.</p>
+            <p className="mobile-menu-location"><span className="location-dot" /> Location: Remote</p>
           </div>
         </div>
       </header>
@@ -180,13 +181,14 @@ export function SiteFooter({ embedded = false }: { embedded?: boolean }) {
               <span>Koben Labs</span>
             </Link>
             <p>Thoughtful systems. Better work.</p>
+            <p className="footer-location"><span className="location-dot" /> Location: Remote</p>
           </div>
-          <button className="footer-contact" type="button" onClick={openContact}>Have a good question?<span>Let&apos;s talk <ArrowUpRight size={18} /></span></button>
+          <button className="footer-contact" type="button" onClick={openContact}>Have a good question?<span>Get in touch <ArrowUpRight size={18} /></span></button>
         </div>
         <div className="footer-bottom">
           <div className="footer-links"><Link href="/about">About</Link><Link href="/services">Services</Link><Link href="/work">Work</Link><Link href="/blog">Ideas</Link><Link href="/careers">Careers</Link></div>
           <div className="footer-links"><button type="button" onClick={copyEmail}>{copied ? 'Email copied' : 'hello@kobenlab.example'}</button><Link href="/legal/privacy">Privacy</Link><Link href="/legal/terms">Terms</Link></div>
-          <p className="footer-note">© {new Date().getFullYear()} Koben Labs. Built with intention.</p>
+          <p className="footer-note">© {new Date().getFullYear()} Koben Labs · Remote. Built with intention.</p>
         </div>
       </div>
     </footer>

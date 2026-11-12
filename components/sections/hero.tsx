@@ -27,7 +27,7 @@ export function Hero() {
           </Reveal>
           <Reveal delay={0.23}>
             <div className="hero-actions">
-              <ContactButton className="button button--primary">Start a conversation <ArrowUpRight size={17} /></ContactButton>
+              <ContactButton className="button button--primary">Get in touch <ArrowUpRight size={17} /></ContactButton>
               <Link className="button button--text" href="#work">See our work <ArrowDown size={15} /></Link>
             </div>
           </Reveal>

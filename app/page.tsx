@@ -15,6 +15,10 @@ export default function HomePage() {
     name: 'Koben Labs',
     url: 'https://kobenlab.example',
     description: 'Enterprise AI and automation, built thoughtfully.',
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: 'Remote',
+    },
   }
 
   return (
