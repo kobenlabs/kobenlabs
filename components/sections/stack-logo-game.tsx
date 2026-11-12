@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState, useCallback } from 'react'
+import Image from 'next/image'
 import { RotateCcw, Volume2, VolumeX, Sparkles } from 'lucide-react'
 
 // Lightweight Web Audio API synthesizer for tactile marimba and chime feedback
@@ -65,7 +66,7 @@ function createWebAudioSynth() {
       if (!ac) return
       const t = ac.currentTime
       playTone(659.25, t, 0.35, 0.2, 'triangle') // E5
-      playTone(987.77, t + 0.08, 0.55, 0.26, 'triangle') // B5 (sparkling 5th)
+      playTone(987.77, t + 0.08, 0.55, 0.26, 'triangle') // B5
     },
     miss: () => {
       const ac = getAudioContext()
@@ -141,7 +142,7 @@ export function StackLogoGame({ onCompleteChange }: StackLogoGameProps) {
 
     let animId: number
     let startTime: number | null = null
-    const amplitude = 66 // max horizontal travel in SVG units (viewBox 300x300)
+    const amplitude = 48 // pixel travel on card
     const period = activeLayer === 2 ? 2100 : 1750 // Layer 3 moves slightly quicker
 
     const step = (time: number) => {
@@ -192,8 +193,8 @@ export function StackLogoGame({ onCompleteChange }: StackLogoGameProps) {
     const absOffset = Math.abs(current)
     const synth = getSynth()
 
-    if (absOffset <= 10) {
-      // PERFECT SNAP (within ±10px)
+    if (absOffset <= 8) {
+      // PERFECT SNAP (within ±8px)
       if (!isMuted) synth.snapPerfect()
       triggerFeedback('PERFECT!', 'perfect')
 
@@ -211,8 +212,8 @@ export function StackLogoGame({ onCompleteChange }: StackLogoGameProps) {
         setIsCompleted(true)
         if (!isMuted) setTimeout(() => synth.complete(), 280)
       }
-    } else if (absOffset <= 30) {
-      // GREAT SNAP (within ±30px)
+    } else if (absOffset <= 24) {
+      // GREAT SNAP (within ±24px)
       if (!isMuted) synth.snapGreat()
       triggerFeedback('GREAT!', 'great')
 
@@ -231,7 +232,7 @@ export function StackLogoGame({ onCompleteChange }: StackLogoGameProps) {
         if (!isMuted) setTimeout(() => synth.complete(), 280)
       }
     } else {
-      // MISSED SNAP: outside snap zone (> ±30px)
+      // MISSED SNAP: outside snap zone (> ±24px)
       if (!isMuted) synth.miss()
       const hint = activeLayer === 2 ? 'ALIGN WITH BASE' : 'CENTER THE APEX'
       triggerFeedback(hint, 'miss')
@@ -243,7 +244,6 @@ export function StackLogoGame({ onCompleteChange }: StackLogoGameProps) {
   // Keyboard shortcut listener (Space to drop/replay, R to replay)
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
-      // Avoid firing when focusing inputs or textareas
       if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return
 
       if (e.code === 'Space') {
@@ -259,7 +259,7 @@ export function StackLogoGame({ onCompleteChange }: StackLogoGameProps) {
     return () => window.removeEventListener('keydown', onKeyDown)
   }, [handleDrop, handleReplay, isCompleted])
 
-  const isAligned = Math.abs(offset) <= 30 && Boolean(activeLayer) && !isCompleted
+  const isAligned = Math.abs(offset) <= 24 && Boolean(activeLayer) && !isCompleted
 
   return (
     <div
@@ -314,104 +314,88 @@ export function StackLogoGame({ onCompleteChange }: StackLogoGameProps) {
         </div>
       )}
 
-      {/* Interactive SVG Logo Emblem */}
-      <svg
-        className="stack-game-svg"
-        viewBox="0 0 300 300"
-        xmlns="http://www.w3.org/2000/svg"
-        aria-hidden="true"
-      >
-        <defs>
-          {/* Subtle drop shadows for depth */}
-          <filter id="koben-layer-shadow" x="-20%" y="-20%" width="140%" height="140%">
-            <feDropShadow dx="0" dy="6" stdDeviation="6" floodColor="#04124c" floodOpacity="0.45" />
-          </filter>
-          <filter id="koben-complete-glow" x="-30%" y="-30%" width="160%" height="160%">
-            <feDropShadow dx="0" dy="0" stdDeviation="10" floodColor="#60a5fa" floodOpacity="0.5" />
-          </filter>
-        </defs>
-
-        {/* Vertical Center Alignment Line */}
+      {/* Interactive Authentic Koben Labs Logo Arena */}
+      <div className="stack-game-arena">
+        {/* Vertical Center Alignment Guide Line */}
         {!isCompleted && (
-          <g className={`stack-game-guide ${isAligned ? 'stack-game-guide--active' : ''}`}>
-            <line
-              x1="150"
-              y1="42"
-              x2="150"
-              y2="258"
-              stroke={isAligned ? 'rgba(124, 196, 250, 0.95)' : 'rgba(255, 255, 255, 0.16)'}
-              strokeWidth={isAligned ? '1.75' : '1'}
-              strokeDasharray={isAligned ? 'none' : '4 4'}
-            />
-            {/* Alignment center tick marks */}
-            <circle cx="150" cy="48" r={isAligned ? '3' : '2'} fill={isAligned ? '#7cc4fa' : 'rgba(255,255,255,0.3)'} />
-            <circle cx="150" cy="252" r={isAligned ? '3' : '2'} fill={isAligned ? '#7cc4fa' : 'rgba(255,255,255,0.3)'} />
-          </g>
+          <div className={`stack-game-center-guide ${isAligned ? 'stack-game-center-guide--active' : ''}`}>
+            <span className="stack-guide-tick stack-guide-tick--top" />
+            <span className="stack-guide-line" />
+            <span className="stack-guide-tick stack-guide-tick--bottom" />
+          </div>
         )}
 
-        {/* ========================================================
-            LAYER 1 (Bottom / Base): Light sky-blue chevron (#7cc4fa)
-            Always locked in the center
-            ======================================================== */}
-        <g className="stack-layer stack-layer--1" filter="url(#koben-layer-shadow)">
-          {/* Left facet */}
-          <path d="M 84,194 L 132,212 L 132,246 L 84,216 Z" fill="#52a7f5" />
-          {/* Right facet */}
-          <path d="M 132,212 L 216,178 L 216,212 L 132,246 Z" fill="#7cc4fa" />
-        </g>
+        {/* LAYER 1 (Bottom / Base): Light sky-blue ribbon segment — starts already fixed in the center */}
+        <div className="stack-emblem-layer stack-emblem-layer--base">
+          <Image
+            src="/koben-layer-1.png"
+            alt="Koben Labs Logo Base Layer"
+            width={320}
+            height={320}
+            unoptimized
+            priority
+            className="stack-emblem-img"
+          />
+        </div>
 
-        {/* ========================================================
-            LAYER 2 (Middle): Medium-bright cyan-blue chevron (#38a3f8)
-            Slides back and forth first
-            ======================================================== */}
+        {/* LAYER 2 (Middle): Medium-bright cyan-blue ribbon segment */}
         {/* Ghost target outline when unplaced */}
         {!layer2Locked && (
-          <path
-            d="M 84,150 L 132,168 L 216,134 L 216,168 L 132,202 L 84,172 Z"
-            fill="none"
-            stroke="rgba(255, 255, 255, 0.28)"
-            strokeWidth="1.5"
-            strokeDasharray="4 4"
-            className="stack-ghost-outline"
-          />
+          <div className="stack-emblem-layer stack-emblem-layer--ghost">
+            <Image
+              src="/koben-layer-2.png"
+              alt=""
+              width={320}
+              height={320}
+              unoptimized
+              className="stack-emblem-img stack-emblem-img--ghost"
+            />
+          </div>
         )}
-        <g
-          className={`stack-layer stack-layer--2 ${layer2Locked ? 'stack-layer--locked' : ''}`}
-          transform={`translate(${layer2Locked ? 0 : activeLayer === 2 ? offset : 0}, 0)`}
-          filter="url(#koben-layer-shadow)"
+        <div
+          className={`stack-emblem-layer ${layer2Locked ? 'stack-emblem-layer--locked' : ''}`}
+          style={{ transform: `translate3d(${layer2Locked ? 0 : activeLayer === 2 ? offset : 0}px, 0, 0)` }}
         >
-          {/* Left facet */}
-          <path d="M 84,150 L 132,168 L 132,202 L 84,172 Z" fill="#2387e3" />
-          {/* Right facet */}
-          <path d="M 132,168 L 216,134 L 216,168 L 132,202 Z" fill="#38a3f8" />
-        </g>
+          <Image
+            src="/koben-layer-2.png"
+            alt="Koben Labs Logo Middle Layer"
+            width={320}
+            height={320}
+            unoptimized
+            priority
+            className="stack-emblem-img"
+          />
+        </div>
 
-        {/* ========================================================
-            LAYER 3 (Top): Crisp white upward-right arrow chevron (#ffffff)
-            Slides once Layer 2 is locked
-            ======================================================== */}
+        {/* LAYER 3 (Top): Crisp white upward-right arrow chevron segment */}
         {/* Ghost target outline when unplaced */}
         {!layer3Locked && (
-          <path
-            d="M 84,98 L 132,78 L 216,52 L 216,124 L 132,158 L 84,128 Z"
-            fill="none"
-            stroke="rgba(255, 255, 255, 0.28)"
-            strokeWidth="1.5"
-            strokeDasharray="4 4"
-            className="stack-ghost-outline"
-          />
+          <div className="stack-emblem-layer stack-emblem-layer--ghost">
+            <Image
+              src="/koben-layer-3.png"
+              alt=""
+              width={320}
+              height={320}
+              unoptimized
+              className="stack-emblem-img stack-emblem-img--ghost"
+            />
+          </div>
         )}
-        <g
-          className={`stack-layer stack-layer--3 ${layer3Locked ? 'stack-layer--locked' : ''}`}
-          transform={`translate(${layer3Locked ? 0 : activeLayer === 3 ? offset : 0}, 0)`}
-          filter={isCompleted ? 'url(#koben-complete-glow)' : 'url(#koben-layer-shadow)'}
+        <div
+          className={`stack-emblem-layer ${layer3Locked ? 'stack-emblem-layer--locked' : ''} ${isCompleted ? 'stack-emblem-layer--celebrate' : ''}`}
+          style={{ transform: `translate3d(${layer3Locked ? 0 : activeLayer === 3 ? offset : 0}px, 0, 0)` }}
         >
-          {/* Left facet (soft white highlight) */}
-          <path d="M 84,98 L 132,78 L 132,158 L 84,128 Z" fill="#e2edff" />
-          {/* Right arrow facet (crisp pure white) */}
-          <path d="M 132,78 L 216,52 L 216,124 L 132,158 Z" fill="#ffffff" />
-        </g>
-      </svg>
+          <Image
+            src="/koben-layer-3.png"
+            alt="Koben Labs Logo Top Layer"
+            width={320}
+            height={320}
+            unoptimized
+            priority
+            className="stack-emblem-img"
+          />
+        </div>
+      </div>
 
       {/* Bottom Controls / Status Prompt */}
       <div className="stack-game-footer">

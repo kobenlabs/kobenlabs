@@ -91,7 +91,6 @@ export function ContactForm({ onSuccess }: { onSuccess: () => void }) {
       <div key={step} className="contact-step-content" aria-live="polite">
         {step === 0 && (
           <div className="contact-step-panel">
-            <p className="contact-step-kicker">01 / A GOOD START</p>
             <h3 id="contact-step-title">What's your name?</h3>
             <label className="contact-field" htmlFor="contact-name">Your name
               <input id="contact-name" autoComplete="name" placeholder="Jane Doe" aria-invalid={Boolean(errors.name)} aria-describedby={errors.name ? 'name-error' : undefined} {...register('name')} />
@@ -102,7 +101,6 @@ export function ContactForm({ onSuccess }: { onSuccess: () => void }) {
 
         {step === 1 && (
           <div className="contact-step-panel">
-            <p className="contact-step-kicker">02 / WHERE TO FIND YOU</p>
             <h3 id="contact-step-title">{firstName ? `Nice to meet you, ${firstName}.` : 'Nice to meet you.'}<br />What&apos;s your email?</h3>
             <label className="contact-field" htmlFor="contact-email">Email address
               <input id="contact-email" type="email" autoComplete="email" placeholder="jane@company.com" aria-invalid={Boolean(errors.email)} aria-describedby={errors.email ? 'email-error' : undefined} {...register('email')} />
@@ -113,7 +111,6 @@ export function ContactForm({ onSuccess }: { onSuccess: () => void }) {
 
         {step === 2 && (
           <div className="contact-step-panel">
-            <p className="contact-step-kicker">03 / YOUR GOALS</p>
             <h3 id="contact-step-title">What brings you to Koben Labs?</h3>
             <fieldset className="intent-fieldset" aria-describedby={errors.intent ? 'intent-error' : undefined}>
               <legend className="sr-only">Choose the kind of help you&apos;re looking for</legend>
@@ -139,7 +136,6 @@ export function ContactForm({ onSuccess }: { onSuccess: () => void }) {
 
         {step === 3 && (
           <div className="contact-step-panel">
-            <p className="contact-step-kicker">04 / THE DETAILS</p>
             <h3 id="contact-step-title">Could you share a few more details with us?</h3>
             <label className="contact-field" htmlFor="contact-message">A little context goes a long way
               <textarea id="contact-message" rows={4} placeholder="Goals, timing, or anything that would help us understand." aria-invalid={Boolean(errors.message)} aria-describedby={errors.message ? 'message-error' : undefined} {...register('message')} />
