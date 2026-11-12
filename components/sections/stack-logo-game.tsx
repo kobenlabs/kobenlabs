@@ -113,6 +113,7 @@ export function StackLogoGame({ onCompleteChange }: StackLogoGameProps) {
   const [isTouchDevice, setIsTouchDevice] = useState(false)
 
   const offsetRef = useRef(0)
+  const cardRef = useRef<HTMLDivElement>(null)
   const synthRef = useRef<ReturnType<typeof createWebAudioSynth> | null>(null)
   const feedbackTimerRef = useRef<NodeJS.Timeout | null>(null)
 
@@ -245,6 +246,8 @@ export function StackLogoGame({ onCompleteChange }: StackLogoGameProps) {
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return
+      // If the card is hidden (e.g. mobile/tablet display:none), ignore global shortcuts
+      if (cardRef.current && cardRef.current.offsetParent === null) return
 
       if (e.code === 'Space') {
         e.preventDefault()
@@ -263,6 +266,7 @@ export function StackLogoGame({ onCompleteChange }: StackLogoGameProps) {
 
   return (
     <div
+      ref={cardRef}
       className={`stack-game-card ${isCompleted ? 'stack-game-card--complete' : ''} ${isShaking ? 'stack-game-card--shake' : ''}`}
       onClick={handleDrop}
       role="region"

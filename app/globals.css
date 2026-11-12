@@ -239,6 +239,18 @@ body.custom-cursor-enabled dialog { cursor: auto; }
 .hero-art-orbit--inner { width: min(25vw, 330px); border-color: rgb(75 115 240 / 21%); transform: rotate(53deg) scaleY(.46); }
 .hero-stack { position: relative; z-index: 1; display: flex; justify-content: center; align-items: center; width: 100%; }
 .hero-stack--interactive { width: 100%; display: flex; justify-content: center; }
+.hero-stack--static { width: 100%; display: flex; justify-content: center; align-items: center; }
+.hero-static-logo-wrap { display: flex; justify-content: center; align-items: center; width: 100%; }
+.hero-brand-logo { width: 100%; max-width: clamp(140px, 32vw, 310px); height: auto; aspect-ratio: 1 / 1; object-fit: contain; filter: drop-shadow(0 20px 48px rgb(9 53 200 / 38%)); user-select: none; pointer-events: none; }
+
+/* Responsive Display: Mobile & Tablet (<= 1024px) show static logo; Desktop (> 1024px) shows interactive game */
+.hero-stack--desktop-only { display: none !important; }
+.hero-stack--mobile-only { display: flex !important; }
+
+@media (min-width: 1025px) {
+  .hero-stack--desktop-only { display: flex !important; }
+  .hero-stack--mobile-only { display: none !important; }
+}
 .product-chip { position: absolute; z-index: 12; display: inline-flex; align-items: center; gap: .45rem; padding: .55rem .8rem; border: 1px solid rgb(211 224 253 / 92%); border-radius: 999px; color: var(--ink-800); background: rgb(255 255 255 / 88%); box-shadow: 0 12px 30px rgb(11 27 92 / 9%); font-size: .72rem; font-weight: 620; backdrop-filter: blur(12px); pointer-events: none; transition: transform .3s ease, border-color .3s ease, box-shadow .3s ease, background .3s ease; }
 .product-chip i { width: 7px; height: 7px; border-radius: 2px; background: var(--koben-500); transform: rotate(45deg); transition: background .3s ease, box-shadow .3s ease; }
 .product-chip--flow { top: 10%; left: 2%; }
