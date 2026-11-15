@@ -20,7 +20,8 @@ export function Hero() {
       <div className="hero-grid" aria-hidden="true" />
       <div className="hero-glow hero-glow--one" aria-hidden="true" />
       <div className="hero-glow hero-glow--two" aria-hidden="true" />
-      <div className="container hero-content">
+      <div className="container">
+        <div className="hero-content">
         <div className="hero-copy">
           <Reveal variant="up"><Eyebrow>Applied AI, done responsibly</Eyebrow></Reveal>
           <Reveal delay={0.08}>
@@ -88,6 +89,7 @@ export function Hero() {
           <div className="hero-art-caption"><span>ONE LAYER AT A TIME</span><ArrowRight size={14} /><span>BUILT TO LAST</span></div>
         </div>
       </div>
+    </div>
       <a href="#intro" className="scroll-cue" aria-label="Scroll to learn about Koben Labs"><span>Scroll to explore</span><span className="scroll-cue-icon"><ArrowDown size={15} /></span></a>
     </section>
   )
