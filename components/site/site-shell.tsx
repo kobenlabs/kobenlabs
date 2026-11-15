@@ -161,14 +161,21 @@ export function SiteShell({ children }: { children: ReactNode }) {
 export function SiteFooter({ embedded = false }: { embedded?: boolean }) {
   const { openContact } = useContact()
   const [copied, setCopied] = useState(false)
+  const [cookieToast, setCookieToast] = useState(false)
+
   const copyEmail = async () => {
     try {
-      await navigator.clipboard.writeText('hello@kobenlab.example')
+      await navigator.clipboard.writeText('hello@kobenlabs.io')
       setCopied(true)
       window.setTimeout(() => setCopied(false), 2200)
     } catch {
-      window.location.href = 'mailto:hello@kobenlab.example'
+      window.location.href = 'mailto:hello@kobenlabs.io'
     }
+  }
+
+  const handleCookieClick = () => {
+    setCookieToast(true)
+    window.setTimeout(() => setCookieToast(false), 3000)
   }
 
   return (
@@ -187,10 +194,61 @@ export function SiteFooter({ embedded = false }: { embedded?: boolean }) {
           </div>
           <button className="footer-contact" type="button" onClick={openContact}>Have a good question?<span>Get in touch <ArrowUpRight size={18} /></span></button>
         </div>
-        <div className="footer-bottom">
-          <div className="footer-links"><Link href="/about">About</Link><Link href="/services">Services</Link><Link href="/work">Work</Link><Link href="/blog">Ideas</Link><Link href="/careers">Careers</Link></div>
-          <div className="footer-links"><button type="button" onClick={copyEmail}>{copied ? 'Email copied' : 'hello@kobenlab.example'}</button><Link href="/legal/privacy">Privacy</Link><Link href="/legal/terms">Terms</Link></div>
-          <p className="footer-note">© {new Date().getFullYear()} Koben Labs · Remote. Built with intention.</p>
+
+        {/* Ending of the footer (Navigation Columns & Official Info) */}
+        <div className="footer-nav-grid">
+          <div className="footer-nav-col footer-nav-col--left">
+            <div className="footer-nav-group">
+              <h4 className="footer-nav-title">Pages</h4>
+              <ul className="footer-nav-list">
+                <li><Link href="/about">About</Link></li>
+                <li><Link href="/services">Services</Link></li>
+                <li><Link href="/work">Work</Link></li>
+                <li><Link href="/blog">Blog</Link></li>
+                <li><Link href="/careers">Careers</Link></li>
+                <li><Link href="/pricing">Pricing</Link></li>
+              </ul>
+            </div>
+
+            <div className="footer-nav-group footer-nav-group--official">
+              <h4 className="footer-nav-title">Official</h4>
+              <ul className="footer-nav-list">
+                <li><a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+                <li><a href="https://www.instagram.com" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+                <li className="footer-nav-static">Founded 2025</li>
+                <li className="footer-nav-static">Fully remote, worldwide</li>
+              </ul>
+            </div>
+          </div>
+
+          <div className="footer-nav-col footer-nav-col--right">
+            <div className="footer-nav-group">
+              <h4 className="footer-nav-title">Contact</h4>
+              <ul className="footer-nav-list">
+                <li><button type="button" className="footer-text-btn" onClick={openContact}>Get In Touch</button></li>
+                <li>
+                  <button type="button" className="footer-text-btn" onClick={copyEmail}>
+                    {copied ? 'Email copied' : 'hello@kobenlabs.io'}
+                  </button>
+                </li>
+                <li><Link href="/">kobenlabs.io</Link></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div className="footer-divider" />
+
+        <div className="footer-bottom-meta">
+          <p className="footer-copyright">© {new Date().getFullYear()} Koben Labs - All rights reserved</p>
+          <div className="footer-legal-row">
+            <Link href="/legal/terms">Terms &amp; Conditions</Link>
+            <Link href="/legal/privacy">Privacy Policy</Link>
+            <button type="button" className="footer-cookie-btn" onClick={handleCookieClick}>
+              {cookieToast ? 'Essential cookies active' : 'Cookie Settings'}
+            </button>
+          </div>
+          <p className="footer-tag-outcome">Built for outcomes</p>
         </div>
       </div>
     </footer>
