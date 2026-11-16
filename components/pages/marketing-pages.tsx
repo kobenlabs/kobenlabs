@@ -57,7 +57,10 @@ export function PricingPage() {
   return <main><PageHero label="Ways to engage" title="A clear scope before a big promise." description="Every engagement is shaped around the work, the team, and the level of support needed. The outline below is a placeholder, not a rate card." /><section className="section"><div className="container pricing-grid">{tiers.map((tier, index) => <article className="pricing-card" key={tier}><span className="mono-label">OPTION 0{index + 1}</span><h2>{tier}</h2><p>{['Align on an opportunity, risks, and a practical next step.', 'Design and build a focused workflow or product with your team.', 'Support adoption, oversight, and thoughtful iteration over time.'][index]}</p><p className="pricing-note">Scope and commercial terms to be confirmed.</p><ContactButton className="text-link">Discuss this approach <ArrowRight size={15} /></ContactButton></article>)}</div></section></main>
 }
 
+import { TermsPageContent } from '@/components/legal/terms-content'
+import { PrivacyPageContent } from '@/components/legal/privacy-content'
+
 export function LegalPage({ kind }: { kind: 'privacy' | 'terms' }) {
-  const title = kind === 'privacy' ? 'Privacy, with care.' : 'Clear terms for working together.'
-  return <main><PageHero label={`Legal / ${kind}`} title={title} description="This page is a placeholder and should be reviewed and replaced with approved legal language before the site is published." /><section className="section"><div className="container legal-copy"><p className="legal-banner"><Check size={17} /> Legal copy placeholder — not legal advice and not a final policy.</p><h2>{kind === 'privacy' ? 'Information you share' : 'Using this site'}</h2><p>{kind === 'privacy' ? 'The contact form is a prototype. Do not submit sensitive personal or business information. A final privacy notice should explain what information is collected, why it is used, how long it is retained, and how to make a request.' : 'These terms are a draft placeholder. Before launch, approved terms should describe permitted use, intellectual property, disclaimers, and applicable law.'}</p><h2>Questions</h2><p>Contact <a href="mailto:hello@kobenlab.example">hello@kobenlab.example</a> for a general inquiry.</p></div></section></main>
+  if (kind === 'privacy') return <PrivacyPageContent />
+  return <TermsPageContent />
 }

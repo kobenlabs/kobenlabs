@@ -1,6 +1,13 @@
 import type { Metadata } from 'next'
-import { LegalPage } from '@/components/pages/marketing-pages'
+import { TermsPageContent } from '@/components/legal/terms-content'
 import { pageMetadata } from '@/lib/metadata'
 
-export const metadata: Metadata = pageMetadata('Terms', 'Placeholder terms for Koben Labs. Replace with approved legal language before launch.', '/legal/terms')
-export default function Page() { return <LegalPage kind="terms" /> }
+export const metadata: Metadata = pageMetadata(
+  'Terms & Conditions',
+  'Terms of Service governing access to Koben Labs website, digital resources, interactive tools, and software product concept previews.',
+  '/legal/terms'
+)
+
+export default function TermsPage() {
+  return <TermsPageContent />
+}
