@@ -19,7 +19,7 @@ export function FinalCTA() {
         <Reveal><div className="cta-copy"><Eyebrow>Ready when you are</Eyebrow><h2 id="final-cta-title">Scale what<br /><em>matters.</em></h2><p>Start with the opportunity in front of you. We&apos;ll help you find a thoughtful way forward.</p><div className="cta-actions"><ContactButton className="button button--light">Get in touch <ArrowUpRight size={16} /></ContactButton><Link className="button button--ghost" href="/work">View products <ArrowRight size={16} /></Link></div></div></Reveal>
         <div className="cta-side">
           <Image src={kobenLogoUrl} alt="Koben Labs logo" width={200} height={200} unoptimized priority className="cta-brand-logo" />
-          <p>Clear-eyed about what&apos;s next.<br />Careful about how we get there.</p>
+          <p>Thoughtful systems. Better work.<br />Location: Worldwide</p>
         </div>
         <div className="cta-stats">{focusNotes.map((note) => <div key={note.value}><span>{note.value}</span><p>{note.label}</p></div>)}</div>
       </div>
