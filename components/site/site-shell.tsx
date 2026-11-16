@@ -165,11 +165,11 @@ export function SiteFooter({ embedded = false }: { embedded?: boolean }) {
 
   const copyEmail = async () => {
     try {
-      await navigator.clipboard.writeText('hello@kobenlabs.io')
+      await navigator.clipboard.writeText('hello@kobenlabs.com')
       setCopied(true)
       window.setTimeout(() => setCopied(false), 2200)
     } catch {
-      window.location.href = 'mailto:hello@kobenlabs.io'
+      window.location.href = 'mailto:hello@kobenlabs.com'
     }
   }
 
@@ -181,20 +181,6 @@ export function SiteFooter({ embedded = false }: { embedded?: boolean }) {
   return (
     <footer className={`site-footer ${embedded ? 'site-footer--embedded' : ''}`}>
       <div className={`footer-inner container ${embedded ? 'footer-inner--embedded' : ''}`}>
-        <div className="footer-top">
-          <div className="footer-brand-copy">
-            <Link className="footer-brand-lockup" href="/" aria-label="Koben Labs home">
-              <Image src={kobenLogoUrl} alt="" width={42} height={42} unoptimized className="footer-brand-image" />
-              <span>Koben Labs</span>
-            </Link>
-            <div className="footer-brand-meta">
-              <p className="footer-tagline">Thoughtful systems. Better work.</p>
-              <p className="footer-location"><span className="location-dot" /> Location: Remote</p>
-            </div>
-          </div>
-          <button className="footer-contact" type="button" onClick={openContact}>Have a good question?<span>Get in touch <ArrowUpRight size={18} /></span></button>
-        </div>
-
         {/* Ending of the footer (Navigation Columns & Official Info) */}
         <div className="footer-nav-grid">
           <div className="footer-nav-col footer-nav-col--left">
@@ -215,7 +201,7 @@ export function SiteFooter({ embedded = false }: { embedded?: boolean }) {
               <ul className="footer-nav-list">
                 <li><a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
                 <li><a href="https://www.instagram.com" target="_blank" rel="noopener noreferrer">Instagram</a></li>
-                <li className="footer-nav-static">Founded 2025</li>
+                <li className="footer-nav-static">Founded 2026</li>
                 <li className="footer-nav-static">Fully remote, worldwide</li>
               </ul>
             </div>
@@ -228,10 +214,10 @@ export function SiteFooter({ embedded = false }: { embedded?: boolean }) {
                 <li><button type="button" className="footer-text-btn" onClick={openContact}>Get In Touch</button></li>
                 <li>
                   <button type="button" className="footer-text-btn" onClick={copyEmail}>
-                    {copied ? 'Email copied' : 'hello@kobenlabs.io'}
+                    {copied ? 'Email copied' : 'hello@kobenlabs.com'}
                   </button>
                 </li>
-                <li><Link href="/">kobenlabs.io</Link></li>
+                <li><Link href="/">kobenlabs.com</Link></li>
               </ul>
             </div>
           </div>
