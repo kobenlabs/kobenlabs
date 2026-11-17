@@ -7,7 +7,7 @@ import { products } from '@/content/home'
 
 export function ProductsSection() {
   return (
-    <section className="section products-section" id="work" aria-labelledby="products-title">
+    <section className="section products-section" id="work" data-section-name="Products" aria-labelledby="products-title">
       <div className="container">
         <div className="section-heading section-heading--split"><div><Eyebrow>What we&apos;re building</Eyebrow><h2 id="products-title">Tools for work<br /><em>that matters.</em></h2></div><div className="section-heading-aside"><p>Original product concepts from Koben Labs. Names and descriptions are placeholders, ready to evolve with the work.</p><Link className="text-link" href="/work">Explore the portfolio <ArrowUpRight size={15} /></Link></div></div>
         <div className="product-grid">

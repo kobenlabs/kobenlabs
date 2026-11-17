@@ -4,7 +4,7 @@ import { processSteps } from '@/content/home'
 
 export function ProcessSection() {
   return (
-    <section className="section process-section" aria-labelledby="process-title">
+    <section className="section process-section" id="process" data-section-name="Process" aria-labelledby="process-title">
       <div className="container">
         <div className="section-heading section-heading--split"><div><Eyebrow>Our approach</Eyebrow><h2 id="process-title">From idea<br />to <em>impact.</em></h2></div><p>Make progress visible, keep the right people involved, and build confidence one step at a time.</p></div>
         <div className="process-grid">

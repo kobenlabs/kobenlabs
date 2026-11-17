@@ -16,7 +16,7 @@ export function Hero() {
   const [isLogoComplete, setIsLogoComplete] = useState(false)
 
   return (
-    <section className="hero" aria-labelledby="hero-title">
+    <section className="hero" id="hero" data-section-name="Hero" aria-labelledby="hero-title">
       <div className="hero-grid" aria-hidden="true" />
       <div className="hero-glow hero-glow--one" aria-hidden="true" />
       <div className="hero-glow hero-glow--two" aria-hidden="true" />
@@ -33,7 +33,7 @@ export function Hero() {
           <Reveal delay={0.23}>
             <div className="hero-actions">
               <ContactButton className="button button--primary">Get in touch <ArrowUpRight size={17} /></ContactButton>
-              <Link className="button button--text" href="#work">See our work <ArrowDown size={15} /></Link>
+              <Link className="button button--outline hero-cta-secondary" href="#work">See our work <ArrowDown size={15} /></Link>
             </div>
           </Reveal>
           <div className="hero-footnote"><span className="status-dot" /> Built around people, not hype.</div>

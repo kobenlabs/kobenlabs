@@ -13,7 +13,7 @@ const focusNotes = [
 
 export function FinalCTA() {
   return (
-    <section className="final-cta" aria-labelledby="final-cta-title">
+    <section className="final-cta" id="contact" data-section-name="Contact" aria-labelledby="final-cta-title">
       <div className="cta-aurora cta-aurora--one" aria-hidden="true" /><div className="cta-aurora cta-aurora--two" aria-hidden="true" />
       <div className="container cta-container">
         <Reveal><div className="cta-copy"><Eyebrow>Ready when you are</Eyebrow><h2 id="final-cta-title">Scale what<br /><em>matters.</em></h2><p>Start with the opportunity in front of you. We&apos;ll help you find a thoughtful way forward.</p><div className="cta-actions"><ContactButton className="button button--light">Get in touch <ArrowUpRight size={16} /></ContactButton><Link className="button button--ghost" href="/work">View products <ArrowRight size={16} /></Link></div></div></Reveal>

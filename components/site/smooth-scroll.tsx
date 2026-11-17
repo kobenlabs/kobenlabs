@@ -7,6 +7,11 @@ export function SmoothScroll({ children }: { children: ReactNode }) {
   useEffect(() => {
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     if (reducedMotion) return
+
+    // On mobile viewports and touch devices, use native hardware-accelerated touch momentum and scroll snap
+    const isMobile = window.matchMedia('(max-width: 768px)').matches || ('ontouchstart' in window && window.innerWidth <= 768)
+    if (isMobile) return
+
     const lenis = new Lenis({
       duration: 1.05,
       smoothWheel: true,
