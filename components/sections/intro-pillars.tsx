@@ -22,17 +22,17 @@ export function PillarsSection() {
     <section className="section pillars-section" id="pillars" data-section-name="Pillars" aria-labelledby="pillars-title">
       <div className="container">
         <div className="section-heading section-heading--split"><div><Eyebrow>How we help</Eyebrow><h2 id="pillars-title">Three ways to<br /><em>move forward.</em></h2></div><p>One partner from the first question to the systems your people use every day.</p></div>
-        <div className="pillar-grid">
-          {pillars.map((pillar, index) => (
-            <Reveal key={pillar.number} delay={index * 0.08}>
-              <article className={`pillar-card pillar-card--${pillar.accent}`}>
+        <Reveal delay={0.06}>
+          <div className="pillar-grid">
+            {pillars.map((pillar) => (
+              <article key={pillar.number} className={`pillar-card pillar-card--${pillar.accent}`}>
                 <div className="pillar-card-top"><span className="mono-label">{pillar.number} / 03</span><div className="pillar-orbit" aria-hidden="true"><i /><i /><i /></div></div>
                 <div><h3>{pillar.title}</h3><p>{pillar.text}</p></div>
                 <span className="pillar-foot">KOBEN LABS <span>+</span> YOUR TEAM</span>
               </article>
-            </Reveal>
-          ))}
-        </div>
+            ))}
+          </div>
+        </Reveal>
       </div>
     </section>
   )

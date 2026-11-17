@@ -22,7 +22,24 @@ export function OutcomesSection() {
 export function TestimonialsSection() {
   return (
     <section className="section testimonials-section" id="testimonials" data-section-name="Perspectives" aria-labelledby="testimonials-title">
-      <div className="container testimonials-layout"><div><Eyebrow>Trusted by innovators</Eyebrow><h2 id="testimonials-title">The best work<br />is <em>shared.</em></h2><p className="placeholder-disclaimer">Future client perspectives will appear here. These quotes are clearly marked placeholders.</p></div><div className="testimonial-list">{testimonials.map((item, index) => <Reveal key={`${item.attribution}-${index}`} delay={index * 0.08}><blockquote className="testimonial-card"><span className="quote-mark">“</span><p>{item.quote.replace(/[“”]/g, '')}</p><footer><strong>{item.attribution}</strong><span>{item.role}</span></footer></blockquote></Reveal>)}</div></div>
+      <div className="container testimonials-layout">
+        <div>
+          <Eyebrow>Trusted by innovators</Eyebrow>
+          <h2 id="testimonials-title">The best work<br />is <em>shared.</em></h2>
+          <p className="placeholder-disclaimer">Future client perspectives will appear here. These quotes are clearly marked placeholders.</p>
+        </div>
+        <Reveal delay={0.06}>
+          <div className="testimonial-list">
+            {testimonials.map((item, index) => (
+              <blockquote key={`${item.attribution}-${index}`} className="testimonial-card">
+                <span className="quote-mark">“</span>
+                <p>{item.quote.replace(/[“”]/g, '')}</p>
+                <footer><strong>{item.attribution}</strong><span>{item.role}</span></footer>
+              </blockquote>
+            ))}
+          </div>
+        </Reveal>
+      </div>
     </section>
   )
 }

@@ -981,6 +981,9 @@ body.custom-cursor-enabled dialog { cursor: auto; }
     padding-inline: 2px !important;
     -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
+    overscroll-behavior-x: contain;
+    touch-action: pan-x pan-y !important;
+    width: 100%;
   }
   .pillar-grid::-webkit-scrollbar,
   .product-grid::-webkit-scrollbar,
@@ -990,16 +993,35 @@ body.custom-cursor-enabled dialog { cursor: auto; }
   }
   .pillar-grid > * {
     flex: 0 0 min(82vw, 305px) !important;
+    width: min(82vw, 305px) !important;
     scroll-snap-align: start;
+    opacity: 1 !important;
+    visibility: visible !important;
   }
   .pillar-card {
     min-height: 240px;
     height: 100%;
+    width: 100%;
     padding: 1.25rem;
+    box-sizing: border-box;
+    opacity: 1 !important;
+    visibility: visible !important;
+  }
+  .pillar-card--transform {
+    background: linear-gradient(145deg, #ffffff, #f0f4ff);
+    border-color: var(--koben-300);
   }
   .product-grid > * {
     flex: 0 0 min(80vw, 285px) !important;
+    width: min(80vw, 285px) !important;
     scroll-snap-align: start;
+    opacity: 1 !important;
+    visibility: visible !important;
+  }
+  .product-card {
+    height: 100%;
+    width: 100%;
+    box-sizing: border-box;
   }
   .product-cover {
     min-height: 135px;
@@ -1010,19 +1032,31 @@ body.custom-cursor-enabled dialog { cursor: auto; }
   }
   .process-grid > * {
     flex: 0 0 min(78vw, 275px) !important;
+    width: min(78vw, 275px) !important;
     scroll-snap-align: start;
+    opacity: 1 !important;
+    visibility: visible !important;
   }
   .process-step {
     min-height: 210px;
+    height: 100%;
+    width: 100%;
     padding: 1rem;
+    box-sizing: border-box;
   }
   .testimonial-list > * {
     flex: 0 0 min(84vw, 310px) !important;
+    width: min(84vw, 310px) !important;
     scroll-snap-align: start;
+    opacity: 1 !important;
+    visibility: visible !important;
   }
   .testimonial-card {
     min-height: 190px;
+    height: 100%;
+    width: 100%;
     padding: 1.25rem;
+    box-sizing: border-box;
   }
 
   /* Compact outcomes cloud */
