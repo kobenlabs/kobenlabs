@@ -8,14 +8,15 @@ import { ProcessSection } from '@/components/sections/process'
 import { OutcomesSection, TestimonialsSection } from '@/components/sections/outcomes-culture'
 import { FinalCTA } from '@/components/sections/final-cta'
 import { MobileScrollToTop } from '@/components/site/mobile-scroll-to-top'
+import { siteConfig } from '@/lib/site'
 
 export default function HomePage() {
   const organization = {
     '@context': 'https://schema.org',
     '@type': 'Organization',
     name: 'Koben Labs',
-    url: 'https://kobenlab.example',
-    description: 'Enterprise AI and automation, built thoughtfully.',
+    url: siteConfig.url,
+    description: siteConfig.description,
     address: {
       '@type': 'PostalAddress',
       addressLocality: 'Remote',
