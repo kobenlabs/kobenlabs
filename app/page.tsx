@@ -7,7 +7,7 @@ import { ExpertiseSection } from '@/components/sections/expertise'
 import { ProcessSection } from '@/components/sections/process'
 import { OutcomesSection, TestimonialsSection } from '@/components/sections/outcomes-culture'
 import { FinalCTA } from '@/components/sections/final-cta'
-import { MobileSwipeGuide } from '@/components/site/mobile-swipe-guide'
+import { MobileScrollToTop } from '@/components/site/mobile-scroll-to-top'
 
 export default function HomePage() {
   const organization = {
@@ -36,7 +36,7 @@ export default function HomePage() {
       <OutcomesSection />
       <TestimonialsSection />
       <FinalCTA />
-      <MobileSwipeGuide />
+      <MobileScrollToTop />
     </main>
   )
 }
