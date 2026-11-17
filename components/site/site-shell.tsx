@@ -160,18 +160,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
 
 export function SiteFooter({ embedded = false }: { embedded?: boolean }) {
   const { openContact } = useContact()
-  const [copied, setCopied] = useState(false)
   const [cookieToast, setCookieToast] = useState(false)
-
-  const copyEmail = async () => {
-    try {
-      await navigator.clipboard.writeText('hello@kobenlabs.com')
-      setCopied(true)
-      window.setTimeout(() => setCopied(false), 2200)
-    } catch {
-      window.location.href = 'mailto:hello@kobenlabs.com'
-    }
-  }
 
   const handleCookieClick = () => {
     setCookieToast(true)
@@ -213,9 +202,15 @@ export function SiteFooter({ embedded = false }: { embedded?: boolean }) {
               <ul className="footer-nav-list">
                 <li><button type="button" className="footer-text-btn" onClick={openContact}>Get In Touch</button></li>
                 <li>
-                  <button type="button" className="footer-text-btn" onClick={copyEmail}>
-                    {copied ? 'Email copied' : 'hello@kobenlabs.com'}
-                  </button>
+                  <a
+                    href="https://mail.google.com/mail/?view=cm&fs=1&to=kobenlabslimited@gmail.com&su=Inquiry%20%E2%80%94%20Koben%20Labs"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="footer-text-btn"
+                    aria-label="Send email to Koben Labs via Gmail (kobenlabslimited@gmail.com)"
+                  >
+                    hello@kobenlabs.com
+                  </a>
                 </li>
                 <li><Link href="/">kobenlabs.com</Link></li>
               </ul>
