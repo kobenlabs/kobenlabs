@@ -37,6 +37,6 @@ export function Reveal({ children, variant = 'up', delay = 0, className }: Revea
   )
 }
 
-export function Eyebrow({ children }: { children: ReactNode }) {
-  return <p className="eyebrow"><span className="eyebrow-mark"><i /><i /><i /></span>{children}</p>
+export function Eyebrow({ children, className = '' }: { children: ReactNode; className?: string }) {
+  return <p className={`eyebrow ${className}`.trim()}><span className="eyebrow-mark"><i /><i /><i /></span>{children}</p>
 }

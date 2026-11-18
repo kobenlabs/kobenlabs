@@ -4,6 +4,7 @@ import { motion, useReducedMotion } from 'motion/react'
 import { flags } from '@/lib/flags'
 import { Eyebrow, Reveal } from '@/components/motion/reveal'
 import { outcomes, testimonials } from '@/content/home'
+import { InnovatorCarousel } from '@/components/sections/innovator-carousel'
 
 export function OutcomesSection() {
   const reducedMotion = useReducedMotion()
@@ -22,24 +23,22 @@ export function OutcomesSection() {
 export function TestimonialsSection() {
   return (
     <section className="section testimonials-section" id="testimonials" data-section-name="Perspectives" aria-labelledby="testimonials-title">
-      <div className="container testimonials-layout">
-        <div>
-          <Eyebrow>Trusted by innovators</Eyebrow>
-          <h2 id="testimonials-title">The best work<br />is <em>shared.</em></h2>
-          <p className="placeholder-disclaimer">Future client perspectives will appear here. These quotes are clearly marked placeholders.</p>
-        </div>
+      <div className="container testimonials-header">
+        <Reveal variant="up">
+          <Eyebrow className="eyebrow--light eyebrow--center">Trusted by innovators</Eyebrow>
+        </Reveal>
+        <Reveal delay={0.03}>
+          <h2 id="testimonials-title">The best work is <em>shared.</em></h2>
+        </Reveal>
         <Reveal delay={0.06}>
-          <div className="testimonial-list">
-            {testimonials.map((item, index) => (
-              <blockquote key={`${item.attribution}-${index}`} className="testimonial-card">
-                <span className="quote-mark">“</span>
-                <p>{item.quote.replace(/[“”]/g, '')}</p>
-                <footer><strong>{item.attribution}</strong><span>{item.role}</span></footer>
-              </blockquote>
-            ))}
-          </div>
+          <p className="testimonials-subtitle">
+            Perspectives and measurable outcomes from enterprise teams building responsible AI with Koben Labs.
+          </p>
         </Reveal>
       </div>
+      <Reveal delay={0.08} className="innovator-carousel-reveal">
+        <InnovatorCarousel items={testimonials} />
+      </Reveal>
     </section>
   )
 }

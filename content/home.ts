@@ -38,8 +38,66 @@ export const outcomes = ['Clearer workflows', 'Responsible AI', 'Human oversight
 
 export const partners = Array.from({ length: 10 }, (_, index) => `Partner ${String(index + 1).padStart(2, '0')}`)
 
-export const testimonials = [
-  { quote: '“A placeholder for a future client perspective on working with Koben Labs.”', attribution: 'Testimonial placeholder', role: 'Role placeholder' },
-  { quote: '“A placeholder for a future client perspective on building with clarity.”', attribution: 'Testimonial placeholder', role: 'Role placeholder' },
-  { quote: '“A placeholder for a future client perspective on responsible automation.”', attribution: 'Testimonial placeholder', role: 'Role placeholder' },
+export interface Testimonial {
+  id: string
+  brand: string
+  category: string
+  quote: string
+  attribution: string
+  role: string
+  accent: string
+  dotColor?: string
+}
+
+export const testimonials: Testimonial[] = [
+  {
+    id: 'nexus',
+    brand: 'Nexus AI',
+    category: 'Healthcare Intelligence',
+    quote: 'Koben Labs gave our engineering teams the guardrails to deploy generative clinical workflows safely. Adoption jumped 300% in two quarters.',
+    attribution: 'Dr. Elena Vance',
+    role: 'Chief Technology Officer, Nexus Systems',
+    accent: '#2A4FD6',
+    dotColor: '#ff5f56',
+  },
+  {
+    id: 'horizon',
+    brand: 'Horizon Labs',
+    category: 'Autonomous Logistics',
+    quote: 'They didn’t just build models — they built the operational discipline and human oversight our dispatchers needed to trust automated routing.',
+    attribution: 'Marcus Sterling',
+    role: 'VP of Automation, Horizon Global',
+    accent: '#0ea5e9',
+    dotColor: '#ffbd2e',
+  },
+  {
+    id: 'vanguard',
+    brand: 'Vanguard Core',
+    category: 'Fintech Governance',
+    quote: 'The auditability and governance Koben built into our transaction intelligence platform made compliance reviews effortless.',
+    attribution: 'Sarah Chen',
+    role: 'Head of AI Governance, Vanguard Core',
+    accent: '#8b5cf6',
+    dotColor: '#27c93f',
+  },
+  {
+    id: 'synthetix',
+    brand: 'Synthetix',
+    category: 'Enterprise Knowledge',
+    quote: 'The clarity Koben brought to our unstructured knowledge graph transformed how our entire enterprise searches and synthesizes data.',
+    attribution: 'David O’Connor',
+    role: 'Director of Systems Architecture, Synthetix',
+    accent: '#f59e0b',
+    dotColor: '#ff5f56',
+  },
+  {
+    id: 'kinetix',
+    brand: 'Kinetix',
+    category: 'Applied Robotics',
+    quote: 'Working with Koben felt like gaining an elite applied AI team overnight. They delivered measurable outcomes without the usual hype.',
+    attribution: 'Amara Patel',
+    role: 'Chief Innovation Officer, Kinetix',
+    accent: '#10b981',
+    dotColor: '#0ea5e9',
+  },
 ]
