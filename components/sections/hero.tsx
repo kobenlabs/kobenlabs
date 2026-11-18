@@ -24,13 +24,13 @@ export function Hero() {
         <div className="hero-content">
         <div className="hero-copy">
           <Reveal variant="up"><Eyebrow>Applied AI, done responsibly</Eyebrow></Reveal>
-          <Reveal delay={0.08}>
+          <Reveal delay={0.03}>
             <h1 id="hero-title">Build<br /><span>beyond.</span></h1>
           </Reveal>
-          <Reveal delay={0.16}>
+          <Reveal delay={0.06}>
             <p className="hero-description">We design, build, and govern AI and automation that teams actually use — with clear controls and outcomes you can stand behind.</p>
           </Reveal>
-          <Reveal delay={0.23}>
+          <Reveal delay={0.09}>
             <div className="hero-actions">
               <ContactButton className="button button--primary">Get in touch <ArrowUpRight size={17} /></ContactButton>
               <Link className="button button--outline hero-cta-secondary" href="#work">See our work <ArrowDown size={15} /></Link>

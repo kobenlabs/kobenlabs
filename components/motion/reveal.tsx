@@ -4,10 +4,10 @@ import { motion, useReducedMotion } from 'motion/react'
 import type { ReactNode } from 'react'
 
 const offsets = {
-  up: { y: 24 },
-  left: { x: -24 },
-  right: { x: 24 },
-  scale: { scale: 0.96 },
+  up: { y: 16 },
+  left: { x: -16 },
+  right: { x: 16 },
+  scale: { scale: 0.97 },
   mask: { clipPath: 'inset(0 0 100% 0)' },
 }
 
@@ -25,8 +25,12 @@ export function Reveal({ children, variant = 'up', delay = 0, className }: Revea
       className={className}
       initial={{ opacity: 0, ...(reducedMotion ? {} : offsets[variant]) }}
       whileInView={{ opacity: 1, x: 0, y: 0, scale: 1, clipPath: 'inset(0 0 0% 0)' }}
-      viewport={{ once: true, amount: 0.18 }}
-      transition={{ duration: reducedMotion ? 0.14 : 0.65, delay: reducedMotion ? 0 : delay, ease: [0.16, 1, 0.3, 1] }}
+      viewport={{ once: true, amount: 0.04, margin: '0px 0px -40px 0px' }}
+      transition={{
+        duration: reducedMotion ? 0.12 : 0.36,
+        delay: reducedMotion ? 0 : Math.min(delay, 0.08),
+        ease: [0.16, 1, 0.3, 1],
+      }}
     >
       {children}
     </motion.div>

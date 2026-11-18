@@ -4,6 +4,7 @@ import { Bricolage_Grotesque, Inter, JetBrains_Mono } from 'next/font/google'
 import { SiteShell } from '@/components/site/site-shell'
 import { SmoothScroll } from '@/components/site/smooth-scroll'
 import { CustomCursor } from '@/components/site/custom-cursor'
+import { ViewportZoomManager } from '@/components/site/viewport-zoom-manager'
 import { kobenLogoUrl } from '@/lib/brand'
 import { siteConfig } from '@/lib/site'
 import './globals.css'
@@ -39,6 +40,8 @@ export const viewport: Viewport = {
   themeColor: '#1A38B3',
   width: 'device-width',
   initialScale: 1,
+  minimumScale: 1,
+  maximumScale: 3,
 }
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
@@ -47,6 +50,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <body className="antialiased">
         <SmoothScroll><SiteShell>{children}</SiteShell></SmoothScroll>
         <CustomCursor />
+        <ViewportZoomManager />
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>
     </html>

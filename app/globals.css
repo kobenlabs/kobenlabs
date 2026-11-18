@@ -1112,6 +1112,25 @@ body.custom-cursor-enabled dialog { cursor: auto; }
   }
 }
 
+/* Zoom Glitch Shield: Disable snap oscillation and scroll snapping during pinch zoom */
+html.is-zoomed,
+html.is-zoomed body {
+  scroll-snap-type: none !important;
+  scroll-behavior: auto !important;
+}
+
+html.is-zoomed .hero,
+html.is-zoomed main > .section,
+html.is-zoomed .partners-section,
+html.is-zoomed .final-cta,
+html.is-zoomed .pillar-grid > *,
+html.is-zoomed .product-grid > *,
+html.is-zoomed .process-grid > *,
+html.is-zoomed .testimonial-list > * {
+  scroll-snap-align: none !important;
+  scroll-snap-stop: normal !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
   .marquee__track { animation: none; }
