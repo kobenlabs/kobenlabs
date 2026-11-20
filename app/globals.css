@@ -1130,6 +1130,24 @@ body.custom-cursor-enabled dialog { cursor: auto; }
 }
 
 @media (max-width: 480px) {
+  .hero { padding: clamp(4rem, 6svh, 4.8rem) 0 clamp(1rem, 2svh, 1.5rem); }
+  .hero-content { display: flex !important; flex-direction: column !important; align-items: center !important; text-align: center !important; gap: .65rem !important; }
+  .hero-copy { order: 1; display: flex; flex-direction: column; align-items: center; padding-block: 0; }
+  .hero-copy .eyebrow { justify-content: center; margin-bottom: .45rem; }
+  .hero h1 { font-size: clamp(2.1rem, 7.8vw, 2.85rem); line-height: .86; }
+  .hero-description { font-size: .75rem; line-height: 1.4; margin: .45rem auto .65rem; max-width: 340px; }
+  .hero-actions { justify-content: center; gap: .45rem; }
+  .hero-actions .button { font-size: .74rem; min-height: 40px; padding: .45rem .8rem; }
+  .hero-footnote { justify-content: center; font-size: .56rem; margin-top: .55rem; }
+  .hero-art { order: 2; min-height: 155px; width: 100%; display: flex; justify-content: center; align-items: center; position: relative; }
+  .hero-brand-logo { max-width: clamp(120px, 30vw, 150px); }
+  .hero-art-orbit { width: min(60vw, 220px); }
+  .hero-art-orbit--inner { width: min(46vw, 170px); }
+  .product-chip { padding: .28rem .45rem; font-size: .54rem; }
+  .product-chip--flow { top: 3%; left: 4%; }
+  .product-chip--guard { top: 22%; right: 4%; }
+  .product-chip--atlas { bottom: 4%; left: 6%; }
+  .hero-art-caption { font-size: .48rem; letter-spacing: .06em; }
   .product-grid { gap: .65rem; }
   .product-cover { min-height: 140px; }
   .product-cover-orb { width: 115px; height: 115px; }
@@ -1179,31 +1197,20 @@ body.custom-cursor-enabled dialog { cursor: auto; }
     min-height: 100svh;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
+    justify-content: center;
     align-items: center;
-    padding: clamp(4.4rem, 7.5svh, 5.2rem) 0 clamp(1.2rem, 2.5svh, 2rem);
+    padding: clamp(4.4rem, 7svh, 5.4rem) 0 clamp(1.2rem, 2.5svh, 2rem);
     box-sizing: border-box;
     position: relative;
     overflow: hidden;
-  }
-  .hero .container,
-  .hero-container {
-    height: 100%;
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    width: 100%;
   }
   .hero-content {
     display: flex !important;
     flex-direction: column !important;
     align-items: center !important;
     text-align: center !important;
-    justify-content: space-between !important;
-    flex: 1;
+    gap: clamp(0.75rem, 2svh, 1.4rem) !important;
     width: 100%;
-    gap: clamp(0.8rem, 2svh, 1.6rem) !important;
   }
   .hero-copy {
     order: 1;
@@ -1211,47 +1218,35 @@ body.custom-cursor-enabled dialog { cursor: auto; }
     flex-direction: column;
     align-items: center;
     padding-block: 0;
-    max-width: 520px;
+    max-width: 500px;
     width: 100%;
-    flex: 0 0 auto;
   }
   .hero-copy .eyebrow {
     justify-content: center;
-    margin-bottom: clamp(0.4rem, 1svh, 0.75rem);
+    margin-bottom: clamp(0.5rem, 1.2svh, 0.85rem);
   }
   .hero h1 {
-    font-size: clamp(3.1rem, 10.5vw, 4.3rem);
-    line-height: 0.88;
-    letter-spacing: -0.06em;
-    font-weight: 800;
+    font-size: clamp(2.35rem, 8vw, 3.4rem);
+    line-height: 0.86;
   }
   .hero-description {
-    max-width: 420px;
-    margin: clamp(0.5rem, 1.2svh, 0.85rem) auto clamp(0.75rem, 1.8svh, 1.15rem);
-    font-size: clamp(0.88rem, 2.5vw, 1.02rem);
-    line-height: 1.5;
+    max-width: 440px;
+    margin: clamp(0.45rem, 1svh, 0.75rem) auto clamp(0.7rem, 1.5svh, 1rem);
+    font-size: clamp(0.78rem, 2.2vw, 0.94rem);
+    line-height: 1.45;
   }
   .hero-actions {
     justify-content: center;
-    gap: 0.65rem;
-    width: 100%;
-  }
-  .hero-actions .button {
-    min-height: 46px;
-    font-size: 0.86rem;
-    padding: 0.65rem 1.15rem;
+    gap: 0.55rem;
   }
   .hero-footnote {
     justify-content: center;
-    margin-top: clamp(0.45rem, 1svh, 0.75rem);
-    font-size: 0.64rem;
+    margin-top: clamp(0.5rem, 1svh, 0.85rem);
   }
   .hero-art {
     order: 2;
     width: 100%;
-    flex: 1;
-    min-height: clamp(210px, 30svh, 280px);
-    max-height: clamp(250px, 36svh, 320px);
+    min-height: clamp(140px, 22svh, 210px);
     margin-top: 0;
     display: flex;
     justify-content: center;
@@ -1259,27 +1254,21 @@ body.custom-cursor-enabled dialog { cursor: auto; }
     position: relative;
   }
   .hero-brand-logo {
-    max-width: clamp(190px, 48vw, 240px);
-    width: 100%;
-    height: auto;
+    max-width: clamp(130px, 32vw, 175px);
   }
   .hero-art-orbit {
-    width: min(78vw, 320px);
+    width: min(56vw, 240px);
   }
   .hero-art-orbit--inner {
-    width: min(58vw, 240px);
+    width: min(42vw, 180px);
   }
   .product-chip {
-    padding: 0.32rem 0.62rem;
-    font-size: 0.62rem;
+    padding: 0.28rem 0.5rem;
+    font-size: 0.58rem;
   }
-  .product-chip--flow { top: 6%; left: 4%; }
-  .product-chip--guard { top: 24%; right: 4%; }
-  .product-chip--atlas { bottom: 6%; left: 8%; }
-  .hero-art-caption {
-    font-size: 0.52rem;
-    letter-spacing: 0.08em;
-  }
+  .product-chip--flow { top: 4%; left: 8%; }
+  .product-chip--guard { top: 22%; right: 6%; }
+  .product-chip--atlas { bottom: 4%; left: 10%; }
 
   main > .section,
   .partners-section,
