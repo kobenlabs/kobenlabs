@@ -20,7 +20,7 @@ export function Hero() {
       <div className="hero-grid" aria-hidden="true" />
       <div className="hero-glow hero-glow--one" aria-hidden="true" />
       <div className="hero-glow hero-glow--two" aria-hidden="true" />
-      <div className="container">
+      <div className="container hero-container">
         <div className="hero-content">
         <div className="hero-copy">
           <Reveal variant="up"><Eyebrow>Applied AI, done responsibly</Eyebrow></Reveal>
