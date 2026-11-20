@@ -1134,15 +1134,15 @@ body.custom-cursor-enabled dialog { cursor: auto; }
   .hero-content { display: flex !important; flex-direction: column !important; align-items: center !important; text-align: center !important; gap: clamp(1.8rem, 4svh, 2.4rem) !important; }
   .hero-copy { order: 1; display: flex; flex-direction: column; align-items: center; padding-block: 0; }
   .hero-copy .eyebrow { justify-content: center; margin-bottom: .45rem; }
-  .hero h1 { font-size: clamp(2.45rem, 9.2vw, 3.35rem); line-height: .88; }
+  .hero h1 { font-size: clamp(2.82rem, 10.6vw, 3.85rem); line-height: .88; }
   .hero-description { font-size: .75rem; line-height: 1.4; margin: .45rem auto .65rem; max-width: 340px; }
-  .hero-actions { justify-content: center; gap: .45rem; }
-  .hero-actions .button { font-size: .74rem; min-height: 40px; padding: .45rem .8rem; }
+  .hero-actions { flex-direction: column; align-items: center; width: 100%; gap: .55rem; }
+  .hero-actions .button { width: min(100%, 280px); justify-content: center; font-size: .82rem; min-height: 44px; padding: .55rem .9rem; }
   .hero-footnote { justify-content: center; font-size: .56rem; margin-top: .55rem; }
-  .hero-art { order: 2; min-height: 155px; width: 100%; display: flex; justify-content: center; align-items: center; position: relative; }
-  .hero-brand-logo { max-width: clamp(120px, 30vw, 150px); }
-  .hero-art-orbit { width: min(60vw, 220px); }
-  .hero-art-orbit--inner { width: min(46vw, 170px); }
+  .hero-art { order: 2; min-height: 170px; width: 100%; display: flex; justify-content: center; align-items: center; position: relative; }
+  .hero-brand-logo { max-width: clamp(144px, 36vw, 180px); }
+  .hero-art-orbit { width: min(72vw, 264px); }
+  .hero-art-orbit--inner { width: min(55vw, 204px); }
   .product-chip { padding: .28rem .45rem; font-size: .54rem; }
   .product-chip--flow { top: 3%; left: 4%; }
   .product-chip--guard { top: 22%; right: 4%; }
@@ -1228,7 +1228,7 @@ body.custom-cursor-enabled dialog { cursor: auto; }
     margin-bottom: clamp(0.5rem, 1.2svh, 0.85rem);
   }
   .hero h1 {
-    font-size: clamp(2.75rem, 9.6vw, 4.0rem);
+    font-size: clamp(3.16rem, 11vw, 4.6rem);
     line-height: 0.88;
   }
   .hero-description {
@@ -1238,8 +1238,16 @@ body.custom-cursor-enabled dialog { cursor: auto; }
     line-height: 1.45;
   }
   .hero-actions {
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    gap: 0.65rem;
+  }
+  .hero-actions .button {
+    width: min(100%, 280px);
     justify-content: center;
-    gap: 0.55rem;
+    min-height: 46px;
+    font-size: 0.85rem;
   }
   .hero-footnote {
     justify-content: center;
@@ -1248,7 +1256,7 @@ body.custom-cursor-enabled dialog { cursor: auto; }
   .hero-art {
     order: 2;
     width: 100%;
-    min-height: clamp(140px, 22svh, 210px);
+    min-height: clamp(170px, 26svh, 250px);
     margin-top: 0;
     display: flex;
     justify-content: center;
@@ -1256,13 +1264,13 @@ body.custom-cursor-enabled dialog { cursor: auto; }
     position: relative;
   }
   .hero-brand-logo {
-    max-width: clamp(130px, 32vw, 175px);
+    max-width: clamp(156px, 38.4vw, 210px);
   }
   .hero-art-orbit {
-    width: min(56vw, 240px);
+    width: min(68vw, 288px);
   }
   .hero-art-orbit--inner {
-    width: min(42vw, 180px);
+    width: min(50vw, 216px);
   }
   .product-chip {
     padding: 0.28rem 0.5rem;
