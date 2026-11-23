@@ -33,6 +33,12 @@ export const metadata: Metadata = {
   openGraph: { type: 'website', siteName: 'Koben Labs', title: siteConfig.defaultTitle, description: 'Thoughtful enterprise AI and automation, built around people.' },
   twitter: { card: 'summary_large_image', title: siteConfig.defaultTitle, description: 'Thoughtful enterprise AI and automation, built around people.' },
   icons: { icon: [{ url: kobenLogoUrl, type: 'image/png', sizes: '200x200' }], apple: kobenLogoUrl },
+  verification: {
+    google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || process.env.GOOGLE_SITE_VERIFICATION,
+    other: {
+      ...(process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION ? { 'msvalidate.01': process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION } : {}),
+    },
+  },
 }
 
 export const viewport: Viewport = {

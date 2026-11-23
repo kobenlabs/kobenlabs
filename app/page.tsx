@@ -16,16 +16,28 @@ export default function HomePage() {
     '@type': 'Organization',
     name: 'Koben Labs',
     url: siteConfig.url,
+    logo: `${siteConfig.url}/koben-logo.png`,
     description: siteConfig.description,
+    sameAs: [
+      siteConfig.links.linkedin,
+    ],
     address: {
       '@type': 'PostalAddress',
       addressLocality: 'Remote',
     },
   }
 
+  const website = {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: 'Koben Labs',
+    url: siteConfig.url,
+    description: siteConfig.description,
+  }
+
   return (
     <main>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organization) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify([organization, website]) }} />
       <Hero />
       <Ticker />
       <IntroSection />
