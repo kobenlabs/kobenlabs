@@ -188,7 +188,7 @@ export function SiteFooter({ embedded = false }: { embedded?: boolean }) {
             <div className="footer-nav-group footer-nav-group--official">
               <h4 className="footer-nav-title">Official</h4>
               <ul className="footer-nav-list">
-                <li><a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+                <li><a href="https://www.linkedin.com/company/koben-labs/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
                 <li><a href="https://www.instagram.com" target="_blank" rel="noopener noreferrer">Instagram</a></li>
                 <li className="footer-nav-static">Founded 2026</li>
                 <li className="footer-nav-static">Fully remote, worldwide</li>
