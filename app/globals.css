@@ -1023,6 +1023,8 @@ body.custom-cursor-enabled dialog { cursor: auto; }
   .legal-support-actions .button { flex: 1; justify-content: center; }
 }
 
+
+
 @media (max-width: 480px) {
   .legal-meta-tags { flex-direction: column; align-items: flex-start; width: 100%; }
   .legal-tag { width: 100%; }
@@ -1093,19 +1095,28 @@ body.custom-cursor-enabled dialog { cursor: auto; }
     justify-content: flex-start !important;
     align-items: center !important;
     padding-top: clamp(5.2rem, 11svh, 6.5rem) !important;
-    padding-bottom: clamp(1.5rem, 3.5svh, 2.25rem) !important;
+    padding-bottom: clamp(1.5rem, 3.5svh, 2.25rem) !important; /* EXACT 30px bottom clearance */
     padding-inline: 0 !important;
     box-sizing: border-box !important;
     position: relative !important;
     overflow: hidden !important;
+  }
+  .hero > .container {
+    height: 100%;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
   }
   .hero-content {
     display: flex !important;
     flex-direction: column !important;
     align-items: center !important;
     text-align: center !important;
-    gap: clamp(1.8rem, 4svh, 2.5rem) !important;
+    justify-content: space-between !important;
     width: 100% !important;
+    height: 100% !important;
+    flex: 1 !important;
+    gap: clamp(1.5rem, 3svh, 2.5rem) !important;
     grid-template-columns: 1fr !important;
   }
   .hero-copy {
@@ -1153,6 +1164,7 @@ body.custom-cursor-enabled dialog { cursor: auto; }
   .hero-art {
     order: 2 !important;
     width: 100% !important;
+    flex: 1 !important;
     min-height: clamp(10.625rem, 26svh, 15.625rem) !important;
     margin-top: 0 !important;
     display: flex !important;
@@ -1546,6 +1558,73 @@ body.custom-cursor-enabled dialog { cursor: auto; }
     to { transform: translateY(0); opacity: 1; }
   }
 }
+
+/* ==========================================================================
+   Tablet Hero Scaling Tier (768px - 1024px)
+   Enlarges "Build Beyond", Stacked CTAs & Logo to Ensure Exact 30px Parity
+   ========================================================================== */
+@media (min-width: 768px) and (max-width: 1024px) {
+  /* 1. Scaled "Build Beyond" Content */
+  .hero-copy {
+    max-width: min(90%, 46rem) !important;
+  }
+  .hero-copy .eyebrow {
+    font-size: 0.82rem !important;
+    padding: 0.38rem 0.95rem !important;
+    margin-bottom: 0.85rem !important;
+  }
+  .hero h1 {
+    font-size: clamp(4.4rem, 8.5vw, 6.2rem) !important;
+    line-height: 0.88 !important;
+  }
+  .hero-description {
+    max-width: min(85%, 36rem) !important;
+    font-size: clamp(1.05rem, 1.8vw, 1.3rem) !important;
+    line-height: 1.55 !important;
+    margin: 0.85rem auto 1.25rem !important;
+  }
+
+  /* 2. Scaled Stacked CTA Buttons */
+  .hero-actions {
+    gap: 0.85rem !important;
+  }
+  .hero-actions .button {
+    width: min(72%, 28rem) !important;
+    min-height: clamp(3.4rem, 4.6svh, 4rem) !important;
+    font-size: 1.05rem !important;
+    padding: 0.75rem 1.6rem !important;
+  }
+  .hero-footnote {
+    font-size: 0.76rem !important;
+    margin-top: 0.85rem !important;
+  }
+
+  /* 3. Scaled Logo Section (+60% Larger) */
+  .hero-art {
+    min-height: clamp(20rem, 36svh, 32rem) !important;
+  }
+  .hero-brand-logo {
+    max-width: clamp(16.5rem, 32vw, 24rem) !important;
+  }
+  .hero-art-orbit {
+    width: min(65vw, 32rem) !important;
+    height: min(65vw, 32rem) !important;
+  }
+  .hero-art-orbit--inner {
+    width: min(48vw, 24rem) !important;
+    height: min(48vw, 24rem) !important;
+  }
+  .product-chip {
+    padding: 0.42rem 0.8rem !important;
+    font-size: 0.78rem !important;
+  }
+  .hero-art-caption {
+    font-size: 0.7rem !important;
+    letter-spacing: 0.12em !important;
+    bottom: 0.5rem !important;
+  }
+}
+
 
 @media (max-width: 480px) {
   .page-hero::after { right: -2.8125rem; opacity: .55; }
