@@ -34,7 +34,7 @@ export const metadata: Metadata = {
   twitter: { card: 'summary_large_image', title: siteConfig.defaultTitle, description: 'Thoughtful enterprise AI and automation, built around people.' },
   icons: { icon: [{ url: kobenLogoUrl, type: 'image/png', sizes: '200x200' }], apple: kobenLogoUrl },
   verification: {
-    google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || process.env.GOOGLE_SITE_VERIFICATION,
+    google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || process.env.GOOGLE_SITE_VERIFICATION || 'googleaf3fb89c8109bf86',
     other: {
       ...(process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION ? { 'msvalidate.01': process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION } : {}),
     },
