@@ -1142,6 +1142,12 @@ body.custom-cursor-enabled dialog { cursor: auto; }
     font-size: clamp(0.8rem, 2vw, 0.95rem) !important;
     line-height: 1.45 !important;
   }
+  .hero-copy > * {
+    width: 100% !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+  }
   .hero-actions {
     display: flex !important;
     flex-direction: column !important;
@@ -1150,11 +1156,13 @@ body.custom-cursor-enabled dialog { cursor: auto; }
     gap: 0.65rem !important;
   }
   .hero-actions .button {
-    width: min(85%, 22rem) !important;
+    width: clamp(15.5rem, 75vw, 21rem) !important;
+    min-width: fit-content !important;
+    white-space: nowrap !important;
     justify-content: center !important;
     min-height: clamp(2.75rem, 5svh, 3.25rem) !important;
-    font-size: 0.85rem !important;
-    padding: 0.55rem 0.9rem !important;
+    font-size: 0.88rem !important;
+    padding: 0.65rem 1.4rem !important;
   }
   .hero-footnote {
     justify-content: center !important;
@@ -1165,6 +1173,7 @@ body.custom-cursor-enabled dialog { cursor: auto; }
     order: 2 !important;
     width: 100% !important;
     flex: 1 !important;
+    --hero-logo-size: clamp(10.5rem, 28vw, 14.5rem);
     min-height: clamp(10.625rem, 26svh, 15.625rem) !important;
     margin-top: 0 !important;
     display: flex !important;
@@ -1173,22 +1182,44 @@ body.custom-cursor-enabled dialog { cursor: auto; }
     position: relative !important;
   }
   .hero-brand-logo {
-    max-width: clamp(9.75rem, 28vw, 15rem) !important;
-    width: 100% !important;
+    width: var(--hero-logo-size) !important;
+    max-width: var(--hero-logo-size) !important;
+    height: auto !important;
   }
   .hero-art-orbit {
-    width: min(68vw, 20rem) !important;
+    width: calc(var(--hero-logo-size) * 1.55) !important;
+    height: calc(var(--hero-logo-size) * 1.55) !important;
   }
   .hero-art-orbit--inner {
-    width: min(50vw, 13.5rem) !important;
+    width: calc(var(--hero-logo-size) * 1.2) !important;
+    height: calc(var(--hero-logo-size) * 1.2) !important;
   }
   .product-chip {
-    padding: 0.28rem 0.5rem !important;
-    font-size: 0.58rem !important;
+    position: absolute !important;
+    z-index: 15 !important;
+    white-space: nowrap !important;
+    padding: 0.32rem 0.6rem !important;
+    font-size: 0.62rem !important;
   }
-  .product-chip--flow { top: 4% !important; left: 8% !important; }
-  .product-chip--guard { top: 22% !important; right: 6% !important; }
-  .product-chip--atlas { bottom: 4% !important; left: 10% !important; }
+  /* Anchored directly touching the logo, avoiding screen-edge floating */
+  .product-chip--flow {
+    top: calc(50% - (var(--hero-logo-size) * 0.44)) !important;
+    right: calc(50% + (var(--hero-logo-size) * 0.5) - 1rem) !important;
+    left: auto !important;
+    bottom: auto !important;
+  }
+  .product-chip--guard {
+    top: calc(50% - 0.75rem) !important;
+    left: calc(50% + (var(--hero-logo-size) * 0.5) - 1rem) !important;
+    right: auto !important;
+    bottom: auto !important;
+  }
+  .product-chip--atlas {
+    top: auto !important;
+    bottom: calc(50% - (var(--hero-logo-size) * 0.44)) !important;
+    right: calc(50% + (var(--hero-logo-size) * 0.5) - 0.85rem) !important;
+    left: auto !important;
+  }
   .hero-art-caption {
     bottom: 0 !important;
     font-size: 0.52rem !important;
@@ -1589,34 +1620,58 @@ body.custom-cursor-enabled dialog { cursor: auto; }
     gap: 0.85rem !important;
   }
   .hero-actions .button {
-    width: min(72%, 28rem) !important;
+    width: clamp(19rem, 46vw, 26rem) !important;
+    min-width: fit-content !important;
+    white-space: nowrap !important;
+    justify-content: center !important;
     min-height: clamp(3.4rem, 4.6svh, 4rem) !important;
     font-size: 1.05rem !important;
-    padding: 0.75rem 1.6rem !important;
+    padding: 0.85rem 2rem !important;
   }
   .hero-footnote {
     font-size: 0.76rem !important;
     margin-top: 0.85rem !important;
   }
 
-  /* 3. Scaled Logo Section (+60% Larger) */
+  /* 3. Scaled Logo Section (+60% Larger) with Touching Chips */
   .hero-art {
+    --hero-logo-size: clamp(16rem, 30vw, 22rem);
     min-height: clamp(20rem, 36svh, 32rem) !important;
   }
   .hero-brand-logo {
-    max-width: clamp(16.5rem, 32vw, 24rem) !important;
+    width: var(--hero-logo-size) !important;
+    max-width: var(--hero-logo-size) !important;
   }
   .hero-art-orbit {
-    width: min(65vw, 32rem) !important;
-    height: min(65vw, 32rem) !important;
+    width: calc(var(--hero-logo-size) * 1.55) !important;
+    height: calc(var(--hero-logo-size) * 1.55) !important;
   }
   .hero-art-orbit--inner {
-    width: min(48vw, 24rem) !important;
-    height: min(48vw, 24rem) !important;
+    width: calc(var(--hero-logo-size) * 1.2) !important;
+    height: calc(var(--hero-logo-size) * 1.2) !important;
   }
   .product-chip {
-    padding: 0.42rem 0.8rem !important;
-    font-size: 0.78rem !important;
+    padding: 0.45rem 0.85rem !important;
+    font-size: 0.82rem !important;
+  }
+  /* Touching the enlarged tablet logo */
+  .product-chip--flow {
+    top: calc(50% - (var(--hero-logo-size) * 0.44)) !important;
+    right: calc(50% + (var(--hero-logo-size) * 0.5) - 1.25rem) !important;
+    left: auto !important;
+    bottom: auto !important;
+  }
+  .product-chip--guard {
+    top: calc(50% - 0.9rem) !important;
+    left: calc(50% + (var(--hero-logo-size) * 0.5) - 1.25rem) !important;
+    right: auto !important;
+    bottom: auto !important;
+  }
+  .product-chip--atlas {
+    top: auto !important;
+    bottom: calc(50% - (var(--hero-logo-size) * 0.44)) !important;
+    right: calc(50% + (var(--hero-logo-size) * 0.5) - 1.25rem) !important;
+    left: auto !important;
   }
   .hero-art-caption {
     font-size: 0.7rem !important;
