@@ -1038,6 +1038,11 @@ body.custom-cursor-enabled dialog { cursor: auto; }
 .not-found h1 { margin: 0; font-family: var(--font-display-stack); font-size: clamp(3rem, 7vw, 6rem); letter-spacing: -.07em; }
 .not-found p { max-width: 26.875rem; color: var(--ink-600); }
 
+/* Desktop Web: Never display mobile scroll-to-top button */
+.mobile-scroll-to-top {
+  display: none !important;
+}
+
 /* ==========================================================================
    Universal Non-Desktop Layer: All Tablets & Phones (<= 1024px)
    Calculated Proportional Units (%, rem, em, vw, svh) for Uniform Parity
@@ -1559,7 +1564,7 @@ body.custom-cursor-enabled dialog { cursor: auto; }
 
   /* 11. Scroll-to-Top Floating Button for All Non-Desktop Touch Devices */
   .mobile-scroll-to-top {
-    display: inline-flex;
+    display: inline-flex !important;
     align-items: center;
     justify-content: center;
     gap: 0.5rem;

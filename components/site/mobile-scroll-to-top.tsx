@@ -7,12 +7,20 @@ export function MobileScrollToTop() {
   const [visible, setVisible] = useState(false)
 
   useEffect(() => {
+    // Only run on mobile/tablet touch viewports (<= 1024px)
+    const mediaQuery = window.matchMedia('(max-width: 1024px)')
+    if (!mediaQuery.matches) return
+
     // Show when the bottom section (contact / final-cta) comes into view
     const target = document.getElementById('contact')
     if (!target) return
 
     const observer = new IntersectionObserver(
       ([entry]) => {
+        if (!mediaQuery.matches) {
+          setVisible(false)
+          return
+        }
         setVisible(entry.isIntersecting)
       },
       {
@@ -22,7 +30,16 @@ export function MobileScrollToTop() {
     )
 
     observer.observe(target)
-    return () => observer.disconnect()
+
+    const handleMediaChange = (e: MediaQueryListEvent) => {
+      if (!e.matches) setVisible(false)
+    }
+    mediaQuery.addEventListener('change', handleMediaChange)
+
+    return () => {
+      observer.disconnect()
+      mediaQuery.removeEventListener('change', handleMediaChange)
+    }
   }, [])
 
   const scrollToTop = () => {
