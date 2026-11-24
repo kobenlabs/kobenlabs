@@ -36,7 +36,7 @@ export function ContactDialog({ open, onClose }: { open: boolean; onClose: () =>
           <div className="contact-success" role="status">
             <span className="success-icon"><Check size={25} /></span>
             <p className="eyebrow">Message received</p>
-            <h2 id="contact-title">Thanks for the thoughtful note.</h2>
+            <h2 id="contact-title">Thanks for trusting Koben Labs.</h2>
             <p>We&apos;ll be in touch soon. Your next good idea can wait right here.</p>
             <button className="button button--dark" type="button" onClick={onClose}>Back to the site <ArrowRight size={16} /></button>
           </div>
