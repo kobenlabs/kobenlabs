@@ -209,7 +209,7 @@ export function SiteFooter({ embedded = false }: { embedded?: boolean }) {
                     className="footer-text-btn"
                     aria-label="Send email to Koben Labs via Gmail (kobenlabslimited@gmail.com)"
                   >
-                    hello@kobenlabs.com
+                    info@kobenlabs.com
                   </a>
                 </li>
                 <li><Link href="/">kobenlabs.com</Link></li>

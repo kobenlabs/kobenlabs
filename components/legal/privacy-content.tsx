@@ -387,7 +387,7 @@ export function PrivacyPageContent() {
             <div className="legal-contact-col">
               <span className="legal-contact-label">DATA PROTECTION &amp; PRIVACY OFFICE</span>
               <p>Privacy Requests: <a href="mailto:privacy@kobenlabs.com">privacy@kobenlabs.com</a></p>
-              <p>General Compliance: <a href="mailto:hello@kobenlabs.com">hello@kobenlabs.com</a></p>
+              <p>General Compliance: <a href="mailto:info@kobenlabs.com">info@kobenlabs.com</a></p>
               <p>Site Inquiries: <a href="mailto:hello@kobenlabs.io">hello@kobenlabs.io</a></p>
             </div>
           </div>

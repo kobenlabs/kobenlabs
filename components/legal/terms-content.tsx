@@ -299,7 +299,7 @@ export function TermsPageContent() {
 
           <h3>Informal Dispute Resolution</h3>
           <p>
-            Prior to initiating any formal legal proceeding or arbitration, you and Koben Labs agree to make a good-faith effort to resolve any dispute informally. The initiating party must send written notice describing the dispute to <a href="mailto:hello@kobenlabs.com" className="text-link-inline">hello@kobenlabs.com</a>. The parties shall engage in good-faith consultation for at least thirty (30) calendar days before initiating arbitration or judicial proceedings.
+            Prior to initiating any formal legal proceeding or arbitration, you and Koben Labs agree to make a good-faith effort to resolve any dispute informally. The initiating party must send written notice describing the dispute to <a href="mailto:info@kobenlabs.com" className="text-link-inline">info@kobenlabs.com</a>. The parties shall engage in good-faith consultation for at least thirty (30) calendar days before initiating arbitration or judicial proceedings.
           </p>
 
           <h3>Severability &amp; Entire Agreement</h3>
@@ -332,7 +332,7 @@ export function TermsPageContent() {
             </div>
             <div className="legal-contact-col">
               <span className="legal-contact-label">GENERAL &amp; CONTRACT INQUIRIES</span>
-              <p>Email: <a href="mailto:hello@kobenlabs.com">hello@kobenlabs.com</a></p>
+              <p>Email: <a href="mailto:info@kobenlabs.com">info@kobenlabs.com</a></p>
               <p>Technical &amp; Site Inquiries: <a href="mailto:hello@kobenlabs.io">hello@kobenlabs.io</a></p>
               <p>Legal &amp; MSA Requests: <a href="mailto:legal@kobenlabs.com">legal@kobenlabs.com</a></p>
             </div>
