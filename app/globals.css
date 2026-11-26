@@ -1610,11 +1610,8 @@ body.custom-cursor-enabled dialog { cursor: auto; }
   }
   .hero-copy {
     flex: 1 !important;
-    justify-content: flex-start !important;
+    justify-content: center !important;
     max-width: min(92%, 26rem) !important;
-  }
-  .hero-copy > :first-child {
-    margin-top: auto !important;
   }
   .hero-copy .eyebrow {
     background: transparent !important;
@@ -1652,8 +1649,8 @@ body.custom-cursor-enabled dialog { cursor: auto; }
     white-space: nowrap !important;
   }
   .hero-footnote {
-    margin-top: auto !important;
-    padding-top: 1.5rem !important;
+    margin-top: 1rem !important;
+    padding-top: 0 !important;
     font-size: 0.72rem !important;
   }
   .hero-art {
