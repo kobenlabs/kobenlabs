@@ -36,7 +36,7 @@ export default function HomePage() {
   }
 
   return (
-    <main>
+    <main className="home-main">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify([organization, website]) }} />
       <Hero />
       <Ticker />

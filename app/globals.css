@@ -1048,8 +1048,8 @@ body.custom-cursor-enabled dialog { cursor: auto; }
    Calculated Proportional Units (%, rem, em, vw, svh) for Uniform Parity
    ========================================================================== */
 @media (max-width: 1024px) {
-  /* 1. Global Touch Viewport & Single-Section Snap */
-  html {
+  /* 1. Global Touch Viewport & Single-Section Snap (Homepage Only) */
+  html:has(.home-main) {
     scroll-snap-type: y mandatory;
     scroll-behavior: smooth;
     scroll-padding-top: 0;
@@ -1230,10 +1230,10 @@ body.custom-cursor-enabled dialog { cursor: auto; }
     font-size: 0.52rem !important;
   }
 
-  /* 4. Full Page Section Snapping */
-  main > .section,
-  .partners-section,
-  .final-cta {
+  /* 4. Full Page Section Snapping (Homepage Only) */
+  .home-main > .section,
+  .home-main .partners-section,
+  .home-main .final-cta {
     scroll-snap-align: start;
     scroll-snap-stop: always;
     min-height: 100svh;
