@@ -1,12 +1,11 @@
 import Link from 'next/link'
-import Image from 'next/image'
 import { ArrowLeft } from 'lucide-react'
-import { kobenLogoUrl } from '@/lib/brand'
+import { KobenAppIcon } from '@/components/brand/koben-logo'
 
 export default function NotFound() {
   return (
     <main className="not-found">
-      <Image src={kobenLogoUrl} alt="Koben Labs logo" width={140} height={140} unoptimized priority className="not-found-logo" />
+      <KobenAppIcon variant="blue" className="not-found-logo" label="Koben Labs logo" />
       <p className="eyebrow">That layer slipped away</p>
       <h1>Nothing here<br /><em>for now.</em></h1>
       <p>The page may have moved, or maybe this is a good excuse to start again.</p>

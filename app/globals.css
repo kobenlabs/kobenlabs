@@ -135,6 +135,7 @@ em { color: var(--koben-600); font-style: normal; }
 .footer-legal-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .6rem 1.4rem; }
 .footer-legal-row a, .footer-cookie-btn { margin: 0; padding: 0; border: 0; background: transparent; color: rgb(255 255 255 / 55%); font-family: var(--font-sans); font-size: .76rem; text-decoration: none; cursor: pointer; transition: color .18s ease; }
 .footer-legal-row a:hover, .footer-cookie-btn:hover { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+.footer-legal-disabled { color: rgb(255 255 255 / 45%); font-family: var(--font-sans); font-size: .76rem; cursor: default; user-select: none; }
 .footer-tag-outcome { margin: 0; color: rgb(255 255 255 / 38%); font-family: var(--font-sans); font-size: .72rem; }
 .custom-cursor-root { position: fixed; z-index: 80; inset: 0; overflow: hidden; opacity: 0; pointer-events: none; transition: opacity .16s ease; }
 .custom-cursor-root--active { opacity: 1; }
@@ -284,7 +285,7 @@ body.custom-cursor-enabled dialog { cursor: auto; }
 .hero-art-caption { position: absolute; right: 0; bottom: clamp(0px, 1.5vh, 12px); left: 0; display: flex; justify-content: center; align-items: center; gap: .5rem; color: var(--ink-400); font: 500 .57rem/1 var(--font-mono); letter-spacing: .14em; pointer-events: none; }
 
 /* Stack the Logo Mini-Game */
-.stack-game-card { position: relative; z-index: 10; width: 100%; max-width: clamp(13.75rem, min(24vw, 36vh), 20rem); aspect-ratio: 1 / 1; background: #0935c8; border-radius: 1.625rem; border: 1px solid rgb(255 255 255 / 16%); box-shadow: 0 1.25rem 3rem -0.625rem rgb(9 53 200 / 48%), 0 0.5rem 1.25rem -0.375rem rgb(11 27 92 / 28%), inset 0 1px 1px rgb(255 255 255 / 35%); display: flex; flex-direction: column; justify-content: space-between; align-items: center; padding: clamp(0.65rem, 1.8vw, 1.05rem); overflow: hidden; cursor: pointer; user-select: none; -webkit-user-select: none; touch-action: manipulation; transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease; }
+.stack-game-card { position: relative; z-index: 10; width: 100%; max-width: clamp(13.75rem, min(24vw, 36vh), 20rem); aspect-ratio: 1 / 1; background: #1E40AF; border-radius: 1.625rem; border: 1px solid rgb(255 255 255 / 16%); box-shadow: 0 1.25rem 3rem -0.625rem rgb(30 64 175 / 48%), 0 0.5rem 1.25rem -0.375rem rgb(11 27 92 / 28%), inset 0 1px 1px rgb(255 255 255 / 35%); display: flex; flex-direction: column; justify-content: space-between; align-items: center; padding: clamp(0.65rem, 1.8vw, 1.05rem); overflow: hidden; cursor: pointer; user-select: none; -webkit-user-select: none; touch-action: manipulation; transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease; }
 @media (min-width: 640px) { .stack-game-card { border-radius: 1.75rem; } }
 @media (min-width: 1024px) { .stack-game-card { border-radius: 2rem; } }
 .stack-game-card:hover { transform: translateY(-2px); box-shadow: 0 24px 54px -10px rgb(9 53 200 / 58%), 0 12px 28px -6px rgb(11 27 92 / 36%), inset 0 1px 1px rgb(255 255 255 / 45%); }
@@ -315,7 +316,7 @@ body.custom-cursor-enabled dialog { cursor: auto; }
 .stack-game-center-guide--active .stack-guide-line { background: #7cc4fa; box-shadow: 0 0 8px #7cc4fa; width: 2px; }
 .stack-game-center-guide--active .stack-guide-tick { background: #7cc4fa; box-shadow: 0 0 6px #7cc4fa; transform: scale(1.3); }
 .stack-emblem-layer { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; will-change: transform; pointer-events: none; transition: filter .25s ease; }
-.stack-emblem-img { width: 100%; height: 100%; object-fit: contain; pointer-events: none; user-select: none; }
+.stack-emblem-img { width: auto; height: 74%; max-width: 74%; object-fit: contain; pointer-events: none; user-select: none; }
 .stack-emblem-layer--ghost .stack-emblem-img { opacity: .24; filter: brightness(2) drop-shadow(0 0 4px rgb(255 255 255 / 65%)); }
 .stack-emblem-layer--locked { animation: stack-lock-snap .35s cubic-bezier(.175,.885,.32,1.2) both; }
 .stack-emblem-layer--celebrate { filter: drop-shadow(0 0 16px rgb(124 196 250 / 80%)); }
@@ -1034,7 +1035,7 @@ body.custom-cursor-enabled dialog { cursor: auto; }
 }
 
 .not-found { display: grid; min-height: 75svh; align-content: center; justify-items: center; padding-block: 9rem 4rem; text-align: center; background: var(--koben-50); }
-.not-found > svg { width: 8.4375rem; height: 7.5rem; margin-bottom: 1rem; }
+.not-found > svg { width: 8.4375rem; height: 8.4375rem; margin-bottom: 1rem; }
 .not-found h1 { margin: 0; font-family: var(--font-display-stack); font-size: clamp(3rem, 7vw, 6rem); letter-spacing: -.07em; }
 .not-found p { max-width: 26.875rem; color: var(--ink-600); }
 

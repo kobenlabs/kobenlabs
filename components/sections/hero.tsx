@@ -2,13 +2,12 @@
 
 import { useState } from 'react'
 import Link from 'next/link'
-import Image from 'next/image'
 import { motion, useReducedMotion } from 'motion/react'
 import { ArrowDown, ArrowRight, ArrowUpRight } from 'lucide-react'
+import { KobenAppIcon } from '@/components/brand/koben-logo'
 import { Eyebrow, Reveal } from '@/components/motion/reveal'
 import { ContactButton } from '@/components/site/site-shell'
 import { flags } from '@/lib/flags'
-import { kobenLogoUrl } from '@/lib/brand'
 import { StackLogoGame } from './stack-logo-game'
 
 export function Hero() {
@@ -25,7 +24,7 @@ export function Hero() {
         <div className="hero-copy">
           <Reveal variant="up"><Eyebrow>Applied AI, done responsibly</Eyebrow></Reveal>
           <Reveal delay={0.03}>
-            <h1 id="hero-title">Build<br /><span>beyond.</span></h1>
+            <h1 id="hero-title">Build<br /><span>beyond</span></h1>
           </Reveal>
           <Reveal delay={0.06}>
             <p className="hero-description">We design, build, and govern AI and automation that teams actually use — with clear controls and outcomes you can stand behind.</p>
@@ -54,15 +53,7 @@ export function Hero() {
               transition={{ duration: 5.4, repeat: Infinity, ease: 'easeInOut' }}
               className="hero-static-logo-wrap"
             >
-              <Image
-                src={kobenLogoUrl}
-                alt="Koben Labs logo"
-                width={340}
-                height={340}
-                unoptimized
-                priority
-                className="hero-brand-logo"
-              />
+              <KobenAppIcon variant="blue" className="hero-brand-logo" label="Koben Labs logo" />
             </motion.div>
           </div>
           <motion.span

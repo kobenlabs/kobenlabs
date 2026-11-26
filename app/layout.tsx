@@ -32,7 +32,13 @@ export const metadata: Metadata = {
   },
   openGraph: { type: 'website', siteName: 'Koben Labs', title: siteConfig.defaultTitle, description: 'Thoughtful enterprise AI and automation, built around people.' },
   twitter: { card: 'summary_large_image', title: siteConfig.defaultTitle, description: 'Thoughtful enterprise AI and automation, built around people.' },
-  icons: { icon: [{ url: kobenLogoUrl, type: 'image/png', sizes: '200x200' }], apple: kobenLogoUrl },
+  icons: {
+    icon: [
+      { url: '/icon.svg', type: 'image/svg+xml' },
+      { url: kobenLogoUrl, type: 'image/svg+xml' },
+    ],
+    apple: '/apple-icon.png',
+  },
   verification: {
     google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || process.env.GOOGLE_SITE_VERIFICATION || 'googleaf3fb89c8109bf86',
     other: {

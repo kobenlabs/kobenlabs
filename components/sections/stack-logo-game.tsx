@@ -1,8 +1,8 @@
 'use client'
 
 import { useEffect, useRef, useState, useCallback } from 'react'
-import Image from 'next/image'
 import { RotateCcw, Volume2, VolumeX, Sparkles } from 'lucide-react'
+import { KobenMarkLayer } from '@/components/brand/koben-logo'
 
 // Lightweight Web Audio API synthesizer for tactile marimba and chime feedback
 function createWebAudioSynth() {
@@ -331,73 +331,35 @@ export function StackLogoGame({ onCompleteChange }: StackLogoGameProps) {
 
         {/* LAYER 1 (Bottom / Base): Light sky-blue ribbon segment — starts already fixed in the center */}
         <div className="stack-emblem-layer stack-emblem-layer--base">
-          <Image
-            src="/koben-layer-1.png"
-            alt="Koben Labs Logo Base Layer"
-            width={320}
-            height={320}
-            unoptimized
-            priority
-            className="stack-emblem-img"
-          />
+          <KobenMarkLayer layer={1} variant="blue" className="stack-emblem-img" />
         </div>
 
         {/* LAYER 2 (Middle): Medium-bright cyan-blue ribbon segment */}
         {/* Ghost target outline when unplaced */}
         {!layer2Locked && (
           <div className="stack-emblem-layer stack-emblem-layer--ghost">
-            <Image
-              src="/koben-layer-2.png"
-              alt=""
-              width={320}
-              height={320}
-              unoptimized
-              className="stack-emblem-img stack-emblem-img--ghost"
-            />
+            <KobenMarkLayer layer={2} variant="blue" className="stack-emblem-img stack-emblem-img--ghost" />
           </div>
         )}
         <div
           className={`stack-emblem-layer ${layer2Locked ? 'stack-emblem-layer--locked' : ''}`}
           style={{ transform: `translate3d(${layer2Locked ? 0 : activeLayer === 2 ? offset : 0}px, 0, 0)` }}
         >
-          <Image
-            src="/koben-layer-2.png"
-            alt="Koben Labs Logo Middle Layer"
-            width={320}
-            height={320}
-            unoptimized
-            priority
-            className="stack-emblem-img"
-          />
+          <KobenMarkLayer layer={2} variant="blue" className="stack-emblem-img" />
         </div>
 
         {/* LAYER 3 (Top): Crisp white upward-right arrow chevron segment */}
         {/* Ghost target outline when unplaced */}
         {!layer3Locked && (
           <div className="stack-emblem-layer stack-emblem-layer--ghost">
-            <Image
-              src="/koben-layer-3.png"
-              alt=""
-              width={320}
-              height={320}
-              unoptimized
-              className="stack-emblem-img stack-emblem-img--ghost"
-            />
+            <KobenMarkLayer layer={3} variant="blue" className="stack-emblem-img stack-emblem-img--ghost" />
           </div>
         )}
         <div
           className={`stack-emblem-layer ${layer3Locked ? 'stack-emblem-layer--locked' : ''} ${isCompleted ? 'stack-emblem-layer--celebrate' : ''}`}
           style={{ transform: `translate3d(${layer3Locked ? 0 : activeLayer === 3 ? offset : 0}px, 0, 0)` }}
         >
-          <Image
-            src="/koben-layer-3.png"
-            alt="Koben Labs Logo Top Layer"
-            width={320}
-            height={320}
-            unoptimized
-            priority
-            className="stack-emblem-img"
-          />
+          <KobenMarkLayer layer={3} variant="blue" className="stack-emblem-img" />
         </div>
       </div>
 

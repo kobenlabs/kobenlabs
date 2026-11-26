@@ -3,12 +3,10 @@
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import Image from 'next/image'
 import { ArrowUpRight, Menu, X } from 'lucide-react'
-import { LayerStack } from '@/components/brand/layer-stack'
+import { KobenAppIcon } from '@/components/brand/koben-logo'
 import { ContactDialog } from '@/components/site/contact-dialog'
 import { navLinks } from '@/content/home'
-import { kobenLogoUrl } from '@/lib/brand'
 
 type ContactContextValue = { openContact: () => void }
 const ContactContext = createContext<ContactContextValue | null>(null)
@@ -93,7 +91,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
       <header className={`site-header ${scrolled ? 'site-header--scrolled' : ''} ${hidden ? 'site-header--hidden' : ''}`}>
         <div className="nav-shell">
           <Link className="brand-lockup" href="/" aria-label="Koben Labs home" onClick={() => setMenuOpen(false)}>
-            <Image src={kobenLogoUrl} alt="" width={38} height={38} unoptimized priority className="brand-logo" />
+            <KobenAppIcon variant="blue" className="brand-logo" />
             <span>Koben <b>Labs</b></span>
           </Link>
           <nav className="desktop-nav" aria-label="Main navigation">
@@ -107,7 +105,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
         <div id="mobile-navigation" className={`mobile-menu ${menuOpen ? 'mobile-menu--open' : ''}`} aria-hidden={!menuOpen} data-lenis-prevent>
           <div className="mobile-menu-top">
             <Link className="brand-lockup" href="/" aria-label="Koben Labs home" onClick={() => setMenuOpen(false)}>
-              <Image src={kobenLogoUrl} alt="Koben Labs" width={38} height={38} unoptimized className="brand-logo" />
+              <KobenAppIcon variant="blue" className="brand-logo" label="Koben Labs" />
               <span>Koben <b>Labs</b></span>
             </Link>
             <button
@@ -223,13 +221,13 @@ export function SiteFooter({ embedded = false }: { embedded?: boolean }) {
         <div className="footer-bottom-meta">
           <p className="footer-copyright">© {new Date().getFullYear()} Koben Labs - All rights reserved</p>
           <div className="footer-legal-row">
-            <Link href="/legal/terms">Terms &amp; Conditions</Link>
-            <Link href="/legal/privacy">Privacy Policy</Link>
+            <span className="footer-legal-disabled" aria-disabled="true">Terms &amp; Conditions</span>
+            <span className="footer-legal-disabled" aria-disabled="true">Privacy Policy</span>
             <button type="button" className="footer-cookie-btn" onClick={handleCookieClick}>
               {cookieToast ? 'Essential cookies active' : 'Cookie Settings'}
             </button>
           </div>
-          <p className="footer-tag-outcome">Built for outcomes</p>
+          <p className="footer-tag-outcome">Built to solve problems</p>
         </div>
       </div>
     </footer>

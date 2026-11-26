@@ -1,1 +1,1 @@
-export const kobenLogoUrl = '/koben-logo.png'
+export const kobenLogoUrl = '/icon.svg'
