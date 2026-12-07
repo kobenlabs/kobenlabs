@@ -3,7 +3,7 @@ import { ArrowRight, ArrowUpRight, Check } from 'lucide-react'
 import { Eyebrow, Reveal } from '@/components/motion/reveal'
 import { ContactButton } from '@/components/site/site-shell'
 import { expertise, products } from '@/content/home'
-import { insights } from '@/content/insights'
+import { blogPosts } from '@/content/insights'
 
 function PageHero({ label, title, description }: { label: string; title: string; description: string }) {
   return <section className="page-hero"><div className="container"><Eyebrow>{label}</Eyebrow><h1>{title}</h1><p>{description}</p></div></section>
@@ -37,15 +37,57 @@ export function WorkDetailPage({ slug }: { slug: string }) {
 }
 
 export function BlogPage() {
-  return <main><PageHero label="Ideas from Koben Labs" title="Notes for the next layer." description="Practical thinking on AI, automation, governance, and the human work around them. These editorial concepts are placeholders." />
-    <section className="section"><div className="container"><div className="insight-grid">{insights.map((post, index) => <Link href={`/blog/${post.slug}`} className="insight-card" key={post.slug}><div className={`insight-art insight-art--${index}`} aria-hidden="true"><span>FIELD NOTE / 0{index + 1}</span><i /></div><span className="product-category">{post.category} · Editorial placeholder</span><h2>{post.title}</h2><p>{post.summary}</p><span className="text-link">Read the note <ArrowRight size={15} /></span></Link>)}</div></div></section>
-  </main>
+  return (
+    <main>
+      <PageHero
+        label="Koben Labs Blog"
+        title="Writing on AI that works."
+        description="Practical perspectives on applied AI, governance, automation, and the teams who rely on them."
+      />
+      <section className="section">
+        <div className="container">
+          <div className="insight-grid">
+            {blogPosts.map((post, index) => (
+              <Link href={`/blog/${post.slug}`} className="insight-card" key={post.slug}>
+                <div className={`insight-art insight-art--${index % 3}`} aria-hidden="true">
+                  <span>POST / {String(index + 1).padStart(2, '0')} · {post.status.toUpperCase()}</span>
+                  <i />
+                </div>
+                <span className="product-category">{post.category} · {post.status} · {post.readTime}</span>
+                <h2>{post.title}</h2>
+                <p>{post.summary}</p>
+                <span className="text-link">Read post <ArrowRight size={15} /></span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+    </main>
+  )
 }
 
 export function BlogDetailPage({ slug }: { slug: string }) {
-  const post = insights.find((item) => item.slug === slug)
+  const post = blogPosts.find((item) => item.slug === slug)
   if (!post) return null
-  return <main><article><PageHero label={`${post.category} / Editorial placeholder`} title={post.title} description={post.summary} /><div className="container article-layout"><p className="article-status">Draft concept — replace with approved editorial before publication.</p><h2>A better first question</h2><p>Before choosing a tool, get close to the work. What takes more effort than it should? Where does context get lost? Who needs to make the final call?</p><p>Questions like these make it easier to design a system around the real task, with the right people involved at the right moments. That is a more useful starting point than technology for its own sake.</p><h2>Build confidence in layers</h2><p>Start with one bounded workflow. Make its inputs, outputs, and review points visible. Learn from the people using it, then adjust the design before expanding the footprint.</p><Link className="text-link" href="/blog">Back to ideas <ArrowRight size={15} /></Link></div></article></main>
+  return (
+    <main>
+      <article>
+        <PageHero label={`${post.category} · ${post.status} · ${post.readTime}`} title={post.title} description={post.summary} />
+        <div className="container article-layout">
+          <p className="article-status">Draft blog post — ready for editorial review before final publication.</p>
+          {post.sections.map((section) => (
+            <div key={section.heading}>
+              <h2>{section.heading}</h2>
+              {section.paragraphs.map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
+            </div>
+          ))}
+          <Link className="text-link" href="/blog">Back to blog <ArrowRight size={15} /></Link>
+        </div>
+      </article>
+    </main>
+  )
 }
 
 export function CareersPage() {
