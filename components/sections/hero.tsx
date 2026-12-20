@@ -3,7 +3,7 @@
 import { useState } from 'react'
 import Link from 'next/link'
 import { motion, useReducedMotion } from 'motion/react'
-import { ArrowDown, ArrowRight, ArrowUpRight } from 'lucide-react'
+import { ArrowDown, ArrowRight } from 'lucide-react'
 import { KobenAppIcon } from '@/components/brand/koben-logo'
 import { Eyebrow, Reveal } from '@/components/motion/reveal'
 import { ContactButton } from '@/components/site/site-shell'
@@ -31,11 +31,11 @@ export function Hero() {
           </Reveal>
           <Reveal delay={0.09}>
             <div className="hero-actions">
-              <ContactButton className="button button--primary">Get in touch <ArrowUpRight size={17} /></ContactButton>
-              <Link className="button button--outline hero-cta-secondary" href="#work">See our work <ArrowDown size={15} /></Link>
+              <ContactButton className="button button--primary">Get in touch</ContactButton>
+              <Link className="button button--outline hero-cta-secondary" href="#work">See our work</Link>
             </div>
           </Reveal>
-          <div className="hero-footnote"><span className="status-dot" /> Built around people, not hype.</div>
+          <div className="hero-footnote">Built around people, not hype.</div>
         </div>
         <div className="hero-art" aria-label="Koben Labs logo">
           <div className="hero-art-orbit hero-art-orbit--outer" aria-hidden="true" />

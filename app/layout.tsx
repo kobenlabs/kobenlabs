@@ -34,10 +34,13 @@ export const metadata: Metadata = {
   twitter: { card: 'summary_large_image', title: siteConfig.defaultTitle, description: 'Thoughtful enterprise AI and automation, built around people.' },
   icons: {
     icon: [
+      { url: '/favicon.ico', sizes: '32x32 48x48' },
       { url: '/icon.svg', type: 'image/svg+xml' },
-      { url: kobenLogoUrl, type: 'image/svg+xml' },
+      { url: '/icon-192.png', type: 'image/png', sizes: '192x192' },
+      { url: '/icon-512.png', type: 'image/png', sizes: '512x512' },
     ],
-    apple: '/apple-icon.png',
+    shortcut: '/favicon.ico',
+    apple: [{ url: '/apple-icon.png', sizes: '180x180', type: 'image/png' }],
   },
   verification: {
     google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || process.env.GOOGLE_SITE_VERIFICATION || 'googleaf3fb89c8109bf86',

@@ -16,7 +16,7 @@ export default function HomePage() {
     '@type': 'Organization',
     name: 'Koben Labs',
     url: siteConfig.url,
-    logo: `${siteConfig.url}/koben-logo.png`,
+    logo: `${siteConfig.url}/icon-512.png`,
     description: siteConfig.description,
     sameAs: [
       siteConfig.links.linkedin,

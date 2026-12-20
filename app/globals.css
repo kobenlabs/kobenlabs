@@ -366,6 +366,7 @@ body.custom-cursor-enabled dialog { cursor: auto; }
 .section-heading-aside { max-width: 380px; }
 .section-heading-aside .text-link { margin-top: .8rem; }
 .pillar-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; align-items: stretch; }
+.pillar-scroll-cue { display: none; }
 .pillar-card { position: relative; display: flex; min-height: 335px; flex-direction: column; justify-content: space-between; overflow: hidden; padding: clamp(1.5rem, 3vw, 2.3rem); border: 1px solid var(--koben-200); border-radius: 24px; background: #fff; box-shadow: 0 16px 45px rgb(11 27 92 / 4%); transition: transform .28s ease, box-shadow .28s ease; }
 .pillar-card:hover { box-shadow: 0 22px 55px rgb(11 27 92 / 11%); transform: translateY(-6px); }
 .pillar-card--transform { background: linear-gradient(145deg, #fff, #f4f7ff); }
@@ -1051,7 +1052,7 @@ body.custom-cursor-enabled dialog { cursor: auto; }
 @media (max-width: 1024px) {
   /* 1. Global Touch Viewport & Single-Section Snap (Homepage Only) */
   html:has(.home-main) {
-    scroll-snap-type: y mandatory;
+    scroll-snap-type: y proximity;
     scroll-behavior: smooth;
     scroll-padding-top: 0;
   }
@@ -1245,6 +1246,12 @@ body.custom-cursor-enabled dialog { cursor: auto; }
     box-sizing: border-box;
     position: relative;
   }
+  .home-main .final-cta {
+    scroll-snap-stop: normal;
+  }
+  .home-main .site-footer--embedded {
+    scroll-snap-align: end;
+  }
   .ticker {
     scroll-snap-align: none;
     padding-block: 0.65rem;
@@ -1307,6 +1314,47 @@ body.custom-cursor-enabled dialog { cursor: auto; }
   .pillar-card--transform {
     background: linear-gradient(145deg, #ffffff, #f0f4ff);
     border-color: var(--koben-300);
+  }
+  .pillar-scroll-cue {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 0.75rem;
+    padding-inline: 0.125rem;
+  }
+  .pillar-scroll-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.45rem 0.9rem;
+    border: 1px solid var(--koben-200);
+    border-radius: 999px;
+    background: rgb(255 255 255 / 92%);
+    color: var(--koben-700);
+    font: 600 0.72rem/1 var(--font-mono);
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease;
+  }
+  .pillar-scroll-btn:active {
+    transform: scale(0.96);
+    background: var(--koben-50);
+  }
+  .pillar-scroll-dots {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+  .pillar-scroll-dots > span {
+    width: 0.4rem;
+    height: 0.4rem;
+    border-radius: 999px;
+    background: var(--koben-200);
+    transition: width 0.25s ease, background 0.25s ease;
+  }
+  .pillar-scroll-dots > span.is-active {
+    width: 1.2rem;
+    background: var(--koben-600);
   }
 
   /* Product Cards */

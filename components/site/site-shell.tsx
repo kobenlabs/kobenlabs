@@ -97,7 +97,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
           <nav className="desktop-nav" aria-label="Main navigation">
             {navLinks.map((link) => <Link key={link.href} href={link.href}>{link.label}</Link>)}
           </nav>
-          <button className="nav-cta" type="button" onClick={openContact}>Get in touch <ArrowUpRight size={15} /></button>
+          <button className="nav-cta" type="button" onClick={openContact}>Get in touch</button>
           <button ref={menuToggleRef} className="menu-toggle" type="button" aria-expanded={menuOpen} aria-controls="mobile-navigation" aria-label={menuOpen ? 'Close menu' : 'Open menu'} onClick={() => setMenuOpen((open) => !open)}>
             {menuOpen ? <X size={21} /> : <Menu size={21} />}
           </button>
@@ -140,12 +140,11 @@ export function SiteShell({ children }: { children: ReactNode }) {
               onClick={openContact}
             >
               <span>Get in touch</span>
-              <ArrowUpRight size={19} />
             </button>
           </div>
           <div className="mobile-menu-footer">
             <p>Thoughtful enterprise AI and automation, built around people.</p>
-            <p className="mobile-menu-location"><span className="location-dot" /> Location: Remote</p>
+            <p className="mobile-menu-location">Location: Remote</p>
           </div>
         </div>
       </header>

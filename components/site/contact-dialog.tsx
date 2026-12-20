@@ -45,7 +45,7 @@ export function ContactDialog({ open, onClose }: { open: boolean; onClose: () =>
             <p className="eyebrow"><span className="eyebrow-mark"><i /><i /><i /></span>Get in touch</p>
             <h2 id="contact-title">Let&apos;s build<br /><em>clarity.</em></h2>
             <p className="dialog-intro">Tell us what you&apos;re working through. We&apos;ll bring curiosity and a clear next step.</p>
-            <div className="dialog-location-badge"><span className="location-dot" /> Location: Remote · Worldwide</div>
+            <div className="dialog-location-badge">Location: Remote · Worldwide</div>
             <ContactForm onSuccess={() => setSent(true)} />
           </>
         )}

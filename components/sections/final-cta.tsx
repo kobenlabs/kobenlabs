@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { ArrowRight, ArrowUpRight } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import { KobenAppIcon } from '@/components/brand/koben-logo'
 import { ContactButton, SiteFooter } from '@/components/site/site-shell'
 import { Eyebrow, Reveal } from '@/components/motion/reveal'
@@ -15,7 +15,7 @@ export function FinalCTA() {
     <section className="final-cta" id="contact" data-section-name="Contact" aria-labelledby="final-cta-title">
       <div className="cta-aurora cta-aurora--one" aria-hidden="true" /><div className="cta-aurora cta-aurora--two" aria-hidden="true" />
       <div className="container cta-container">
-        <Reveal><div className="cta-copy"><Eyebrow>Ready when you are</Eyebrow><h2 id="final-cta-title">Scale what<br /><em>matters.</em></h2><p>Start with the opportunity in front of you. We&apos;ll help you find a thoughtful way forward.</p><div className="cta-actions"><ContactButton className="button button--light">Get in touch <ArrowUpRight size={16} /></ContactButton><Link className="button button--ghost" href="/work">View products <ArrowRight size={16} /></Link></div></div></Reveal>
+        <Reveal><div className="cta-copy"><Eyebrow>Ready when you are</Eyebrow><h2 id="final-cta-title">Scale what<br /><em>matters.</em></h2><p>Start with the opportunity in front of you. We&apos;ll help you find a thoughtful way forward.</p><div className="cta-actions"><ContactButton className="button button--light">Get in touch</ContactButton><Link className="button button--ghost" href="/work">View products <ArrowRight size={16} /></Link></div></div></Reveal>
         <div className="cta-side">
           <KobenAppIcon variant="blue" className="cta-brand-logo" label="Koben Labs logo" />
           <p>Thoughtful systems. Better work.<br />Location: Worldwide</p>
